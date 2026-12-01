@@ -11823,7 +11823,8 @@ Function non_actionable_dails(actionable_dail)
         instr(dail_msg, "RSDI UPDATED - (REF") OR _
         instr(dail_msg, "SSI UPDATED - (REF") OR _
         instr(dail_msg, "MEMBER IS CHILD UNDER AGE 6 - ANNUAL HC NOTICE SENT") OR _
-        instr(dail_msg, "SNAP ABAWD ELIGIBILITY HAS EXPIRED, APPROVE NEW ELIG RESULTS") then
+        instr(dail_msg, "SNAP ABAWD ELIGIBILITY HAS EXPIRED, APPROVE NEW ELIG RESULTS") OR _
+		instr(dail_msg, "SNAP TLR ELIGIBILITY HAS EXPIRED") then
             actionable_dail = False
         '----------------------------------------------------------------------------------------------------Removing older specific INFO messages
     Elseif dail_type = "INFO" then
@@ -11838,9 +11839,9 @@ Function non_actionable_dails(actionable_dail)
         End if
         '----------------------------------------------------------------------------------------------------STAT EDITS older than Current Date
     Elseif dail_type = "STAT" or instr(dail_msg, "NEW FIAT RESULTS EXIST") then
-        EmReadscreen stat_date, 8, dail_row, 39     'Stat date location
+        EMReadscreen stat_date, 8, dail_row, 39     'Stat date location
         If isdate(stat_date) = False then
-            EmReadscreen alt_stat_date, 8, dail_row, 43 'fiat results date location
+            EMReadscreen alt_stat_date, 8, dail_row, 43 'fiat results date location
             If isdate(alt_stat_date) = True then
                 stat_date = alt_stat_date
             End if
@@ -11852,7 +11853,18 @@ Function non_actionable_dails(actionable_dail)
                 actionable_dail = True
             End if
         End if
-    '----------------------------------------------------------------------------------------------------REMOVING PEPR messages not CM
+    '----------------------------------------------------------------------------------------------------REMOVING 30-DAY DAILs that are prior to today's date
+	Elseif instr(dail_msg, "30-DAY RESIDENCY POLICY APPLIES. DO NOT APP UNTIL") then
+		EMReadScreen 30_day_msg_location, 8, dail_row, 70
+		If isdate(30_day_msg_location) = True then
+			If CDate(30_day_msg_location) < date then
+				actionable_dail = False
+			Else 
+				actionable_dail = True
+			End if
+		End if
+	
+		'----------------------------------------------------------------------------------------------------REMOVING PEPR messages not CM
     Elseif dail_type = "PEPR" then
         'These three PEPR's effective 01/24 require action for workers and cannot be deleted outright.
         If instr(dail_msg, "AGE 21. REDETERMINE HEALTH CARE ELIGIBILITY") OR _
