@@ -1312,25 +1312,25 @@ If script_user_dropdown = "HSR - enter DHS-5181 form details" Then
   '--Fields with new assessor details (SWKR panel)
   'Navigate to STAT/SWKR to gather details
   Call navigate_to_MAXIS_screen("STAT", "SWKR")
-  EmReadScreen swkr_does_not_exist, 19, 24, 2
+  EMReadScreen swkr_does_not_exist, 19, 24, 2
   If swkr_does_not_exist = "SWKR DOES NOT EXIST" Then
     swkr_panel_exists = False
   Else
     swkr_panel_exists = True
     'Read the SWKR screen - name, street, city, state, zip, phone
-    EmReadScreen current_swkr_name, 35, 6, 32
+    EMReadScreen current_swkr_name, 35, 6, 32
     current_swkr_name = replace(current_swkr_name, "_", "")
-    EmReadScreen current_swkr_street_1, 22, 8, 32
+    EMReadScreen current_swkr_street_1, 22, 8, 32
     current_swkr_street_1 = replace(current_swkr_street_1, "_", "")
-    EmReadScreen current_swkr_street_2, 22, 9, 32
+    EMReadScreen current_swkr_street_2, 22, 9, 32
     current_swkr_street_2 = replace(current_swkr_street_2, "_", "")
-    EmReadScreen current_swkr_city, 15, 10, 32
+    EMReadScreen current_swkr_city, 15, 10, 32
     current_swkr_city = replace(current_swkr_city, "_", "")
-    EmReadScreen current_swkr_state, 2, 10, 54
-    EmReadScreen current_swkr_zip, 5, 10, 63
-    EmReadScreen current_swkr_area_code, 3, 12, 34
-    EmReadScreen current_swkr_prefix_code, 3, 12, 40
-    EmReadScreen current_swkr_line_code, 4, 12, 44
+    EMReadScreen current_swkr_state, 2, 10, 54
+    EMReadScreen current_swkr_zip, 5, 10, 63
+    EMReadScreen current_swkr_area_code, 3, 12, 34
+    EMReadScreen current_swkr_prefix_code, 3, 12, 40
+    EMReadScreen current_swkr_line_code, 4, 12, 44
     current_swkr_phone_number = current_swkr_area_code & current_swkr_prefix_code & current_swkr_line_code
     If trim(current_swkr_street_2) = "" Then
       current_swkr_panel_info = current_swkr_name & "(" & current_swkr_street_1 & ", " & current_swkr_city & ", " & current_swkr_state & " " & current_swkr_zip & "; " & current_swkr_phone_number & ")"
@@ -1582,9 +1582,9 @@ If script_user_dropdown = "HSR - enter DHS-5181 form details" Then
       Call back_to_SELF
       MAXIS_footer_month = footer_month_SWKR
       MAXIS_footer_year = footer_year_SWKR
-      EmWriteScreen MAXIS_footer_month, 20, 43
-      EmWriteScreen MAXIS_footer_year, 20, 46
-      EmWriteScreen MAXIS_case_number, 18, 43
+      EMWriteScreen MAXIS_footer_month, 20, 43
+      EMWriteScreen MAXIS_footer_year, 20, 46
+      EMWriteScreen MAXIS_case_number, 18, 43
       transmit
 
       'Ensure the specifically selected assessor (SWKR) will update the panel
@@ -1641,7 +1641,7 @@ If script_user_dropdown = "HSR - enter DHS-5181 form details" Then
       'Navigate to STAT/SWKR
       Call navigate_to_MAXIS_screen("STAT", "SWKR")
       'Check if SWKR panel exists
-      EmReadScreen swkr_does_not_exist, 19, 24, 2
+      EMReadScreen swkr_does_not_exist, 19, 24, 2
       If swkr_does_not_exist = "SWKR DOES NOT EXIST" Then
         'Add new panel
         EMReadScreen swkr_mode_before, 1, 20, 8
@@ -1726,9 +1726,9 @@ If script_user_dropdown = "HSR - enter DHS-5181 form details" Then
         Call back_to_SELF
         MAXIS_footer_month = footer_month_ADDR
         MAXIS_footer_year = footer_year_ADDR 
-        EmWriteScreen MAXIS_footer_month, 20, 43
-        EmWriteScreen MAXIS_footer_year, 20, 46
-        EmWriteScreen MAXIS_case_number, 18, 43
+        EMWriteScreen MAXIS_footer_month, 20, 43
+        EMWriteScreen MAXIS_footer_year, 20, 46
+        EMWriteScreen MAXIS_case_number, 18, 43
         transmit
 
         BeginDialog Dialog1, 0, 0, 241, 115, "Verify New Address Details"
@@ -1865,9 +1865,9 @@ If script_user_dropdown = "HSR - enter DHS-5181 form details" Then
       Call MAXIS_background_check
       MAXIS_footer_month = footer_month_DOD
       MAXIS_footer_year = footer_year_DOD 
-      EmWriteScreen MAXIS_footer_month, 20, 43
-      EmWriteScreen MAXIS_footer_year, 20, 46
-      EmWriteScreen MAXIS_case_number, 18, 43
+      EMWriteScreen MAXIS_footer_month, 20, 43
+      EMWriteScreen MAXIS_footer_year, 20, 46
+      EMWriteScreen MAXIS_case_number, 18, 43
       transmit
 
       'Navigate to STAT/MEMB
@@ -1883,9 +1883,9 @@ If script_user_dropdown = "HSR - enter DHS-5181 form details" Then
         script_end_procedure_with_error_report("The script was unable to edit the MEMB panel. Please review the error information at the bottom of the MAXIS screen. Resolve the errors and rerun the script.")
       Else
         'Write date of death to panel
-        EmWriteScreen left(date_of_death_to_update, 2), 19, 42
-        EmWriteScreen mid(date_of_death_to_update, 3, 2), 19, 45
-        EmWriteScreen "20" & right(date_of_death_to_update, 2), 19, 48
+        EMWriteScreen left(date_of_death_to_update, 2), 19, 42
+        EMWriteScreen mid(date_of_death_to_update, 3, 2), 19, 45
+        EMWriteScreen "20" & right(date_of_death_to_update, 2), 19, 48
 
         'transmit to save DOD
         transmit
@@ -2423,15 +2423,15 @@ ElseIf script_user_dropdown = "OS Staff - update SWKR/ADDR panels" Then
     Call MAXIS_background_check
     MAXIS_footer_month = footer_month_SWKR
     MAXIS_footer_year = footer_year_SWKR
-    EmWriteScreen MAXIS_footer_month, 20, 43
-    EmWriteScreen MAXIS_footer_year, 20, 46
-    EmWriteScreen MAXIS_case_number, 18, 43
+    EMWriteScreen MAXIS_footer_month, 20, 43
+    EMWriteScreen MAXIS_footer_year, 20, 46
+    EMWriteScreen MAXIS_case_number, 18, 43
     transmit
 
     'Navigate to STAT/SWKR
     Call navigate_to_MAXIS_screen("STAT", "SWKR")
     'Check if SWKR panel exists
-    EmReadScreen swkr_does_not_exist, 19, 24, 2
+    EMReadScreen swkr_does_not_exist, 19, 24, 2
     If swkr_does_not_exist = "SWKR DOES NOT EXIST" Then
       'Check mode before updates
       EMReadScreen swkr_mode_before, 1, 20, 8
@@ -2505,15 +2505,15 @@ ElseIf script_user_dropdown = "OS Staff - update SWKR/ADDR panels" Then
 
     Call back_to_SELF
     If trim(OS_addr_eff_date) = "" Then
-      EmWriteScreen MAXIS_footer_month, 20, 43
-      EmWriteScreen MAXIS_footer_year, 20, 46
+      EMWriteScreen MAXIS_footer_month, 20, 43
+      EMWriteScreen MAXIS_footer_year, 20, 46
     Else
       Call ONLY_create_MAXIS_friendly_date(OS_addr_eff_date)
       MAXIS_footer_month = left(OS_addr_eff_date, 2)
       MAXIS_footer_year = right(OS_addr_eff_date, 2)
-      EmWriteScreen MAXIS_footer_month, 20, 43
-      EmWriteScreen MAXIS_footer_year, 20, 46
-      EmWriteScreen MAXIS_case_number, 18, 43
+      EMWriteScreen MAXIS_footer_month, 20, 43
+      EMWriteScreen MAXIS_footer_year, 20, 46
+      EMWriteScreen MAXIS_case_number, 18, 43
     End If
     transmit
 
