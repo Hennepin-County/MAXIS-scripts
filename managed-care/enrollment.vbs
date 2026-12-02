@@ -87,15 +87,9 @@ Function read_detail_on_RPPH(curr_enrl_date, curr_hp_code, curr_cntrct_code_one,
 
 	curr_cntrct_code_comb = curr_cntrct_code_one & " " & curr_cntrct_code_two
 
-	If curr_hp_code = "A585713900" then curr_hp_name = "Health Partners"
-	If curr_hp_code = "A565813600" then curr_hp_name = "UCare - OLD CONTRACT"
-    If curr_hp_code = "A390628400" then curr_hp_name = "UCare"
-	If curr_hp_code = "A405713900" then curr_hp_name = "Medica"
-	If curr_hp_code = "A065813800" then curr_hp_name = "Blue Plus"
-	If curr_hp_code = "A168407400" then curr_hp_name = "United Healthcare"
-	If curr_hp_code = "A836618200" then curr_hp_name = "Hennepin Health PMAP"
-	If curr_hp_code = "A965713400" then curr_hp_name = "Hennepin Health SNBC"
-	If curr_change_rsn_code = "FY" Then curr_chg_rsn_full = "First year change option"
+	curr_hp_name = determine_plan_name(curr_hp_code)
+
+    If curr_change_rsn_code = "FY" Then curr_chg_rsn_full = "First year change option"
 	If curr_change_rsn_code = "HP" Then curr_chg_rsn_full = "Health plan contract end"
 	If curr_change_rsn_code = "IN" Then curr_chg_rsn_full = "Initial enrollment"
 	If curr_change_rsn_code = "MV" Then curr_chg_rsn_full = "Move"
@@ -143,6 +137,50 @@ function enter_detail_on_refm()
 	End If
 End Function
 
+'Health Plan Options
+plan_list = "Blue Plus"
+plan_list = plan_list+chr(9)+"Health Partners"
+plan_list = plan_list+chr(9)+"Hennepin Health PMAP"
+plan_list = plan_list+chr(9)+"Medica One"
+'plan_list = plan_list+chr(9)+"UCare"
+
+contract_numb_health_partners = "A585713900"    ' Health Partners
+contract_numb_medica_one = "A390628400"         ' Medica One
+contract_numb_blue_plus = "A065813800"          ' Blue Plus
+contract_numb_hennepin_pmap = "A836618200"      ' Hennepin Health PMAP
+contract_numb_hennepin_snbc = "A965713400"      ' Hennepin Health SNBC
+'Previous plans/codes
+contract_numb_old_ucare = "A565813600"          ' UCare - OLD CONTRACT
+contract_numb_ucare_pre_merge = "A390628400"    ' UCare - MERGED WITH MEDICA
+contract_numb_old_medica = "A405713900"         ' Medica - OLD CONTRACT
+contract_numb_united_health_care = "A168407400" ' United Healthcare
+
+function determine_plan_name(contract_code)
+    If contract_code = contract_numb_health_partners Then determine_plan_name = "Health Partners"
+    If contract_code = contract_numb_old_ucare Then determine_plan_name = "UCare - OLD CONTRACT"
+    ' If contract_code = contract_numb_ucare_pre_merge Then determine_plan_name = "UCare - PRE MERGE"           'this one is commented out because the contract code is duplicated.
+    If contract_code = contract_numb_medica_one Then determine_plan_name = "Medica One"
+    If contract_code = contract_numb_old_medica Then determine_plan_name = "Medica - OLD CONTRACT"
+    If contract_code = contract_numb_blue_plus Then determine_plan_name = "Blue Plus"
+    If contract_code = contract_numb_united_health_care Then determine_plan_name = "United Healthcare"
+    If contract_code = contract_numb_hennepin_pmap Then determine_plan_name = "Hennepin Health PMAP"
+    If contract_code = contract_numb_hennepin_snbc Then determine_plan_name = "Hennepin Health SNBC"
+    If determine_plan_name = "" Then determine_plan_name = "Unknown"
+end function
+
+function determine_contract_code(plan_name)
+    If plan_name = "Health Partners" Then determine_contract_code = contract_numb_health_partners
+    If plan_name = "Medica One" Then determine_contract_code = contract_numb_medica_one
+    If plan_name = "Blue Plus" Then determine_contract_code = contract_numb_blue_plus
+    If plan_name = "United Healthcare" Then determine_contract_code = contract_numb_united_health_care
+    If plan_name = "Hennepin Health PMAP" Then determine_contract_code = contract_numb_hennepin_pmap
+    If plan_name = "Hennepin Health SNBC" Then determine_contract_code = contract_numb_hennepin_snbc
+
+    'If plan_name = "UCare - OLD CONTRACT" Then determine_contract_code = contract_numb_old_ucare           'Keeping these here for easy reference
+    'If plan_name = "UCare - PRE MERGE" Then determine_contract_code = contract_numb_ucare_pre_merge
+    'If plan_name = "Medica - OLD CONTRACT" Then determine_contract_code = contract_numb_old_medica
+end function
+
 'SCRIPT----------------------------------------------------------------------------------------------------
 EMConnect ""
 
@@ -160,7 +198,7 @@ End If
 'This block allows us to manually set the open enrollment period directly as it can vary from year to year.
 'UPDATE ANNUALLY
 open_enrollment_period = False
-open_enrollment_period_start_date = #02/01/2026#
+open_enrollment_period_start_date = #02/01/2026#            'These only need to be set for an override of the standard Open Enrollment period.
 open_enrollment_period_end_date = #04/01/2026#
 current_oe_month = "04"
 current_oe_year = "26"
@@ -247,7 +285,7 @@ BeginDialog Dialog1, 0, 0, 206, 180, "Enrollment Information"
   EditBox 90, 25, 60, 15, MMIS_case_number
   EditBox 90, 45, 20, 15, enrollment_month
   EditBox 115, 45, 20, 15, enrollment_year
-  DropListBox 55, 75, 95, 15, "Select one..."+chr(9)+"Blue Plus"+chr(9)+"Health Partners"+chr(9)+"Hennepin Health PMAP"+chr(9)+"Medica"+chr(9)+"UCare", Health_plan
+  DropListBox 55, 75, 95, 15, "Select one..."+chr(9)+plan_list, Health_plan
   CheckBox 120, 95, 25, 10, "Yes", Insurance_yes
   CheckBox 120, 105, 25, 10, "Yes", foster_care_yes
   DropListBox 110, 120, 90, 45, "Select One..."+chr(9)+"Phone"+chr(9)+"Paper Enrollment Form"+chr(9)+"Morning Letters", enrollment_source
@@ -599,16 +637,9 @@ For each member in HH_member_array
 		If excl_code = "ZZ" Then MMIS_clients_array(current_plan, MMIS_clients_arrays) = "XCL - RTC/IMD Resident"
 	Else
 		EMReadScreen hp_code, 10, row, 23
+        MMIS_clients_array(current_plan, MMIS_clients_arrays) = determine_plan_name(hp_code)
 
-		If hp_code = "A585713900" then MMIS_clients_array(current_plan, MMIS_clients_arrays) = "Health Partners"
-		If hp_code = "A565813600" then MMIS_clients_array(current_plan, MMIS_clients_arrays) = "UCare - OLD CONTRACT"
-        If hp_code = "A390628400" then MMIS_clients_array(current_plan, MMIS_clients_arrays) = "UCare"
-		If hp_code = "A405713900" then MMIS_clients_array(current_plan, MMIS_clients_arrays) = "Medica"
-		If hp_code = "A065813800" then MMIS_clients_array(current_plan, MMIS_clients_arrays) = "Blue Plus"
-		If hp_code = "A168407400" then MMIS_clients_array(current_plan, MMIS_clients_arrays) = "United Healthcare"
-		If hp_code = "A836618200" then MMIS_clients_array(current_plan, MMIS_clients_arrays) = "Hennepin Health PMAP"
-		If hp_code = "A965713400" then MMIS_clients_array(current_plan, MMIS_clients_arrays) = "Hennepin Health SNBC"
-		EMReadScreen hp_curr_start_date, 8, row, 5
+        EMReadScreen hp_curr_start_date, 8, row, 5
 		MMIS_clients_array(current_plan_date, MMIS_clients_arrays) = hp_curr_start_date
 	End If
 	MMIS_clients_array(new_plan,     MMIS_clients_arrays) = health_plan
@@ -661,7 +692,7 @@ BeginDialog Dialog1, 0, 0, 750, dlg_len, "Enrollment Information"
 		Text 240, (x * 20) + 25, 35, 10, MMIS_clients_array(current_plan_date, person)
 	  	EditBox 285, (x * 20) + 20, 45, 15, MMIS_clients_array(med_code, person)
 	  	EditBox 340, (x * 20) + 20, 45, 15, MMIS_clients_array(dent_code, person)
-	    DropListBox 390, (x * 20) + 20, 60, 15, " "+chr(9)+"Blue Plus"+chr(9)+"Health Partners"+chr(9)+"Hennepin Health PMAP"+chr(9)+"Medica"+chr(9)+"UCare", MMIS_clients_array(new_plan, person)
+	    DropListBox 390, (x * 20) + 20, 60, 15, " "+chr(9)+plan_list, MMIS_clients_array(new_plan, person)
 	  	DropListBox 460, (x * 20) + 20, 50, 15, "MA 12"+chr(9)+"NM 12"+chr(9)+"MA 30"+chr(9)+"MA 35"+chr(9)+"IM 12", MMIS_clients_array(contr_code, person)
 		DropListBox 520, (x * 20) + 20, 60, 15, "Select one..."+chr(9)+"First year change option"+chr(9)+"Health plan contract end"+chr(9)+"Initial enrollment"+chr(9)+"Move"+chr(9)+"Ninety Day change option"+chr(9)+"Open enrollment"+chr(9)+"PMI merge"+chr(9)+"Reenrollment", MMIS_clients_array(change_rsn, person)
 	  	DropListBox 585, (x * 20) + 20, 60, 15, "Select one..."+chr(9)+"Eligibility ended"+chr(9)+"Exclusion"+chr(9)+"First year change option"+chr(9)+"Health plan contract end"+chr(9)+"Jail - Incarceration"+chr(9)+"Move"+chr(9)+"Loss of disability"+chr(9)+"Ninety Day change option"+chr(9)+"Open Enrollment"+chr(9)+"PMI merge"+chr(9)+"Voluntary"+chr(9)+"DELETE SPAN", MMIS_clients_array(disenrol_rsn, person)
@@ -899,12 +930,7 @@ If MNSURE_Case = TRUE Then
 				End if
 				' msgbox "Exclusion ended"
 
-				If MMIS_clients_array(new_plan, member) = "Health Partners" then health_plan_code = "A585713900"
-				If MMIS_clients_array(new_plan, member) = "UCare" then health_plan_code = "A390628400"  'code eff 01/2026
-				If MMIS_clients_array(new_plan, member) = "Medica" then health_plan_code = "A405713900"
-				If MMIS_clients_array(new_plan, member) = "Blue Plus" then health_plan_code = "A065813800"
-				If MMIS_clients_array(new_plan, member) = "Hennepin Health PMAP" then health_plan_code = "A836618200"
-				If MMIS_clients_array(new_plan, member) = "Hennepin Health SNBC" then health_plan_code = "A965713400"
+                health_plan_code = determine_contract_code(MMIS_clients_array(new_plan, member))
 
 				contract_code = MMIS_clients_array (contr_code, member)
 				Contract_code_part_one = left(contract_code, 2)
@@ -1004,7 +1030,7 @@ If MNSURE_Case = TRUE Then
 							err_msg = ""
 
 							BeginDialog Dialog1, 0, 0, 456, 290, "Update Enrollment Options due to MMIS Failure or Error"
-							  DropListBox 80, 185, 125, 45, "Select One..."+chr(9)+"Blue Plus"+chr(9)+"Health Partners"+chr(9)+"Hennepin Health PMAP"+chr(9)+"Medica"+chr(9)+"UCare", MMIS_clients_array(new_plan_two, member)
+							  DropListBox 80, 185, 125, 45, "Select One..."+chr(9)+plan_list, MMIS_clients_array(new_plan_two, member)
 							  DropListBox 250, 185, 65, 45, "Select One..."+chr(9)+"MA 12"+chr(9)+"NM 12"+chr(9)+"MA 30"+chr(9)+"MA 35"+chr(9)+"IM 12", MMIS_clients_array (contr_code_two, member)
 							  EditBox 390, 185, 50, 15, new_enrol_date
 							  DropListBox 80, 205, 130, 45, "Select one..."+chr(9)+"First year change option"+chr(9)+"Health plan contract end"+chr(9)+"Initial enrollment"+chr(9)+"Move"+chr(9)+"Ninety Day change option"+chr(9)+"Open enrollment"+chr(9)+"PMI merge"+chr(9)+"Reenrollment", MMIS_clients_array(change_rsn_two, member)
@@ -1374,12 +1400,7 @@ Else
 				End if
 				' msgbox "Exclusion ended"
 
-				If MMIS_clients_array(new_plan, member) = "Health Partners" then health_plan_code = "A585713900"
-				If MMIS_clients_array(new_plan, member) = "UCare" then health_plan_code = "A390628400"      'code eff 01/2026
-				If MMIS_clients_array(new_plan, member) = "Medica" then health_plan_code = "A405713900"
-				If MMIS_clients_array(new_plan, member) = "Blue Plus" then health_plan_code = "A065813800"
-				If MMIS_clients_array(new_plan, member) = "Hennepin Health PMAP" then health_plan_code = "A836618200"
-				If MMIS_clients_array(new_plan, member) = "Hennepin Health SNBC" then health_plan_code = "A965713400"
+                health_plan_code = determine_contract_code(MMIS_clients_array(new_plan, member))
 
 				contract_code = MMIS_clients_array (contr_code, member)
 				Contract_code_part_one = left(contract_code, 2)
@@ -1482,7 +1503,7 @@ Else
 							err_msg = ""
 
 							BeginDialog Dialog1, 0, 0, 456, 290, "Update Enrollment Options due to MMIS Failure or Error"
-							  DropListBox 80, 185, 125, 45, "Select One..."+chr(9)+"Blue Plus"+chr(9)+"Health Partners"+chr(9)+"Hennepin Health PMAP"+chr(9)+"Medica"+chr(9)+"UCare", MMIS_clients_array(new_plan_two, member)
+							  DropListBox 80, 185, 125, 45, "Select One..."+chr(9)+plan_list, MMIS_clients_array(new_plan_two, member)
 							  DropListBox 250, 185, 65, 45, "Select One..."+chr(9)+"MA 12"+chr(9)+"NM 12"+chr(9)+"MA 30"+chr(9)+"MA 35"+chr(9)+"IM 12", MMIS_clients_array (contr_code_two, member)
 							  EditBox 390, 185, 50, 15, new_enrol_date
 							  DropListBox 80, 205, 130, 45, "Select one..."+chr(9)+"First year change option"+chr(9)+"Health plan contract end"+chr(9)+"Initial enrollment"+chr(9)+"Move"+chr(9)+"Ninety Day change option"+chr(9)+"Open enrollment"+chr(9)+"PMI merge"+chr(9)+"Reenrollment", MMIS_clients_array(change_rsn_two, member)
