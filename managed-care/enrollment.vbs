@@ -244,31 +244,31 @@ IF open_enrollment_case = FALSE Then
 	this_year = year(date)
 	Select Case this_month
 	    Case "January"
-			cut_off_date = #01/21/2026#
+			cut_off_date = #01/20/2027#
 	    Case "February"
-			cut_off_date = #02/18/2026#
+			cut_off_date = #02/17/2027#
 	    Case "March"
-			cut_off_date = #03/20/2026#
+			cut_off_date = #03/22/2027#
 	    Case "April"
-			cut_off_date = #04/21/2026#
+			cut_off_date = #04/21/2027#
 	    Case "May"
-			cut_off_date = #05/19/2026#
+			cut_off_date = #05/19/2027#
 	    Case "June"
-			cut_off_date = #06/18/2026#
+			cut_off_date = #06/21/2027#
 	    Case "July"
-			cut_off_date = #07/22/2026#
+			cut_off_date = #07/21/2027#
 	    Case "August"
-			cut_off_date = #08/20/2026#
+			cut_off_date = #08/20/2027#
 	    Case "September"
-			cut_off_date = #09/21/2026#
+			cut_off_date = #09/21/2027#
 	    Case "October"
-			cut_off_date = #10/21/2026#
+			cut_off_date = #10/20/2027#
 	    Case "November"
-			if this_year = 2025 Then cut_off_date = #11/17/2025#
 			if this_year = 2026 Then cut_off_date = #11/17/2026#
+			if this_year = 2027 Then cut_off_date = #11/17/2027#
 	    Case "December"
-			if this_year = 2025 Then cut_off_date = #12/19/2025#
 			if this_year = 2026 Then cut_off_date = #12/21/2026#
+			if this_year = 2027 Then cut_off_date = #12/20/2027#
 	End Select
 
     If cut_off_date <> "" Then
