@@ -90,7 +90,7 @@ function claim_referral_tracking(action_taken, action_date)
     	    DO
                 dialog Dialog1
                 cancel_without_confirmation
-                If ButtonPressed = claims_procedures_btn then CreateObject("WScript.Shell").Run("https://hennepin.sharepoint.com/teams/hs-es-manual/sitepages/Claims_and_Overpayments.aspx")
+                If ButtonPressed = claims_procedures_btn then CreateObject("WScript.Shell").Run("https://hennepin.sharepoint.com/teams/hs-es-manual/sitepages/claims_and_underpayments_procedure.aspx?web=1")
             Loop until ButtonPressed = -1
     	    cancel_without_confirmation
     	    IF IsNumeric(maxis_case_number) = false or len(maxis_case_number) > 8 THEN err_msg = err_msg & vbNewLine & "* Please enter a valid case number."
