@@ -8967,16 +8967,16 @@ End Function
 Function file_selection_system_dialog(file_selected, file_extension_restriction)
 '---This function allows a user to select a file to be opened in a script. It replaces the file_selection_system_dialog() function and no longer uses ActiveX
 '~~~~ file_selected: variable for the name of file. Will initially be empty.
-'~~~~ file_extension_restriction: restricts to a specific file type. Needs to be formatted as "*.xyz" where xyz is the file extension. 
+'~~~~ file_extension_restriction: restricts to a specific file type. Needs to be formatted as "*.xyz" where xyz is the file extension.
 '==== Keyworks: MAXIS, MMIS, PRISM, file
 
-	If InStr(file_extension_restriction, "*.") = 0 And InStr(file_extension_restriction, ".") <> 0 Then 
+	If InStr(file_extension_restriction, "*.") = 0 And InStr(file_extension_restriction, ".") <> 0 Then
 		file_extension_restriction = "*" & file_extension_restriction
-	ElseIf InStr(file_extension_restriction, "*") = 0 and InStr(file_extension_restriction, ".") = 0 Then 
+	ElseIf InStr(file_extension_restriction, "*") = 0 and InStr(file_extension_restriction, ".") = 0 Then
 		file_extension_restriction = "*." & file_extension_restriction
 	End If
 
-	If left(file_extension_restriction, 2) <> "*." Then  
+	If left(file_extension_restriction, 2) <> "*." Then
 		MsgBox "The file_extension_restriction variable must be formatted as *.xyz or .xyz where xyz is the file extension. This error should only appear for script writers."
 		MsgBox "Current file extension variable is: " & file_extension_restriction
 	End If
@@ -8987,10 +8987,10 @@ Function file_selection_system_dialog(file_selected, file_extension_restriction)
 	'creates a string of powershell commands that will be executed
 	' you MUST define the filter variable in this exact way three times, or it stops working
 
-	shellCmd = "powershell -NoProfile -NonInteractive -WindowStyle Hidden -command " & _     
+	shellCmd = "powershell -NoProfile -NonInteractive -WindowStyle Hidden -command " & _
 				"Add-Type -AssemblyName System.Windows.Forms; " & _
-				"$dlg = New-Object System.Windows.Forms.OpenFileDialog; " & _  
-				"$dlg.Filter = '" & file_extension_restriction & " files (" & file_extension_restriction & ")|" & file_extension_restriction & "';" & _         
+				"$dlg = New-Object System.Windows.Forms.OpenFileDialog; " & _
+				"$dlg.Filter = '" & file_extension_restriction & " files (" & file_extension_restriction & ")|" & file_extension_restriction & "';" & _
 				"$dlg.InitialDirectory = [Environment]::GetFolderPath('Desktop'); " & _
 				"$dlg.ShowDialog() | Out-Null; " & _
 				"$dlg.FileName; "
@@ -11855,15 +11855,15 @@ Function non_actionable_dails(actionable_dail)
         End if
     '----------------------------------------------------------------------------------------------------REMOVING 30-DAY DAILs that are prior to today's date
 	Elseif instr(dail_msg, "30-DAY RESIDENCY POLICY APPLIES. DO NOT APP UNTIL") then
-		EMReadScreen 30_day_msg_location, 8, dail_row, 70
-		If isdate(30_day_msg_location) = True then
-			If CDate(30_day_msg_location) < date then
+		EMReadScreen day_30_msg_location, 8, dail_row, 70
+		If isdate(day_30_msg_location) = True then
+			If CDate(day_30_msg_location) < date then
 				actionable_dail = False
-			Else 
+			Else
 				actionable_dail = True
 			End if
 		End if
-	
+
 		'----------------------------------------------------------------------------------------------------REMOVING PEPR messages not CM
     Elseif dail_type = "PEPR" then
         'These three PEPR's effective 01/24 require action for workers and cannot be deleted outright.
