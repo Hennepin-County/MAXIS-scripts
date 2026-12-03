@@ -19,6 +19,7 @@ caseload_info.add "X127EQ5", "Adults Active 1"
 caseload_info.add "X127EQ6", "Adults Active 1"
 caseload_info.add "X127EQ7", "Adults Active 1"
 caseload_info.add "X127EQ8", "Adults Active 1"
+caseload_info.add "X127EQ9", "Adults Active 1"
 caseload_info.add "X127EX1", "Adults Active 1"
 caseload_info.add "X127EX2", "Adults Active 1"
 caseload_info.add "X127EX3", "Adults Active 1"
@@ -54,13 +55,13 @@ caseload_info.add "X127ET1", "Families Active 2"
 'caseload_info.add "X127F4E", "Families Active 2"
 caseload_info.add "X127EZ7", "Families Post 60"
 caseload_info.add "X127FB7", "Families Sanctions"
-'Team 3 (Tenzing Yarphel)
+'Team 3 Garrett
 caseload_info.add "X127EP7", "Adults - Pending 3"
 caseload_info.add "X127EP8", "Adults - Pending 3"
 caseload_info.add "X127EP3", "Adults - Pending 3"
 caseload_info.add "X127EH5", "Families - Pending 3"
 caseload_info.add "X127EH6", "Families - Pending 3"
-'Active casebanks for Tenzing Yarphel
+'Active casebanks for Garrett
 caseload_info.add "X127EN8", "Adults Active 3"
 caseload_info.add "X127EN9", "Adults Active 3"
 caseload_info.add "X127EQ1", "Adults Active 3"
@@ -69,7 +70,6 @@ caseload_info.add "X127EQ3", "Adults Active 3"
 caseload_info.add "X127EQ4", "Adults Active 3"
 caseload_info.add "X127EX8", "Adults Active 3"
 caseload_info.add "X127EX9", "Adults Active 3"
-
 caseload_info.add "X127ET2", "Families Active 3"
 caseload_info.add "X127ET3", "Families Active 3"
 caseload_info.add "X127ET4", "Families Active 3"
@@ -110,6 +110,9 @@ caseload_info.add "X127ER4", "Healthcare Mixed Active"
 caseload_info.add "X127ER5", "Healthcare Mixed Active"
 caseload_info.add "X127ER6", "Healthcare Mixed Active"
 caseload_info.add "X127F3P", "MA - EPD General"
+'TODO - add MA-EPD casebanks for Families and Adults, remove MA - EPD General classification
+'caseload_info.add "X127ER8",	"Families - MA-EPD"
+'caseload_info.add "X127F3P",	"Adults - MA-EPD"
 'This is the casebank for DWP team
 caseload_info.add "X127EY9", "Families - Cash"
 caseload_info.add "X127EY8", "Families - Cash" 'pending DWP
@@ -133,7 +136,7 @@ caseload_info.add "X127EH2", "GRH / HS - Maintenance"
 'caseload_info.add "X127EP4", "GRH / HS - Maintenance"
 caseload_info.add "X127EK5", "GRH / HS - Maintenance"
 caseload_info.add "X127EG5", "GRH / HS - Demo"
-caseload_info.add "X127EG4", "MIPPA" '
+caseload_info.add "X127EG4", "MIPPA" 'Moving this from a former adults caseload
 'LTC+/Waiver caseloads - Noeker
 caseload_info.add "X127EH3",	"LTC"
 caseload_info.add "X127EJ8",	"LTC"
@@ -146,6 +149,7 @@ caseload_info.add "X127EM9",	"LTC"
 caseload_info.add "X127EP5",	"LTC"
 caseload_info.add "X127EP9",	"Waivers"
 caseload_info.add "X127F3F",	"ADS - MA-EPD"
+
 caseload_info.add "X127FE5",	"Contracted - Andrew Residence"
 caseload_info.add "X127FH4",	"Waivers"
 caseload_info.add "X127FH5",	"Waivers"
@@ -159,19 +163,22 @@ caseload_info.add "X127EG0",	"MNsure M-Z"
 caseload_info.add "X127F3D", "MA - BC"
 caseload_info.add "X127EK4", "LTC+ - General"
 caseload_info.add "X127EK9", "LTC+ - General"
-caseload_info.add "X127EF8", "1800 - Team 160" 'A-L
-caseload_info.add "X127EF9", "1800 - Team 160" 'M-Z
+caseload_info.add "X127EF8", "1800 - Team 160"
+caseload_info.add "X127EF9", "1800 - Team 160"
 caseload_info.add "X1275H5", "Privileged Cases"
 caseload_info.add "X127FAT", "Privileged Cases"
 caseload_info.add "X127F3H", "Privileged Cases"
 caseload_info.add "X127FG7", "Contracted - Monarch Facilities Contract"
+'caseload_info.add "X127FG6", "Contracted - Monarch Facilities Contract" (active)
 caseload_info.add "X127EM3", "Contracted - Villas: Brookview, The Park, Richfield, Robbinsdale, The Cedars"
 caseload_info.add "X127EM4", "Contracted - Villas: St Louis Park, Bryn Mawr, Osseo"
 caseload_info.add "X127EW8", "Contracted - Ebenezer Care Center/ Martin Luther Care Center"
+'caseload_info.add "X127EW7", "Contracted - Ebenezer Care Center/ Martin Luther Care Center" (Active)
 caseload_info.add "X127FF4", "Contracted - Northridge"
 caseload_info.add "X127FF5", "Contracted - Northridge"
 
 caseload_info.add "X127FF8", "Contracted - North Memorial"
+'caseload_info.add "X127FF9", "Contracted - North Memorial" (closed)
 caseload_info.add "X127FF6", "Contracted - HCMC"
 caseload_info.add "X127FF7", "Contracted - HCMC"
 
@@ -194,10 +201,10 @@ caseload_manager.add "Adults Active 2",                          "Tammy Coenen"
 caseload_manager.add "Families Active 2",                        "Tammy Coenen"
 caseload_manager.add "Families Sanctions",                       "Tammy Coenen"
 caseload_manager.add "Families Post 60",                         "Tammy Coenen"
-caseload_manager.add "Adults - Pending 3",                       "Tenzing Yarphel"
-caseload_manager.add "Families - Pending 3",                     "Tenzing Yarphel"
-caseload_manager.add "Adults Active 3",                          "Tenzing Yarphel"
-caseload_manager.add "Families Active 3",                        "Tenzing Yarphel"
+caseload_manager.add "Adults - Pending 3",                       "Twanda Garrett"
+caseload_manager.add "Families - Pending 3",                     "Twanda Garrett"
+caseload_manager.add "Adults Active 3",                          "Twanda Garrett"
+caseload_manager.add "Families Active 3",                        "Twanda Garrett"
 caseload_manager.add "Adults - Pending 4",                       "Lisa Groves"
 caseload_manager.add "Families - Pending 4",                     "Lisa Groves"
 caseload_manager.add "Adults Active 4",                          "Lisa Groves"
@@ -206,7 +213,7 @@ caseload_manager.add "Healthcare - Pending",                     "Faughn Ramisch
 caseload_manager.add "Healthcare Only Active",                   "Faughn Ramisch-Church"
 caseload_manager.add "Healthcare Mixed Active",                  "Faughn Ramisch-Church"
 caseload_manager.add "MA - EPD General",                         "Faughn Ramisch-Church"
-caseload_manager.add "MIPPA",                                    "Faughn Ramisch-Church"
+caseload_manager.add "MIPPA",                                  "Faughn Ramisch-Church"
 caseload_manager.add "LTC",                                      "Ann Noeker"
 caseload_manager.add "LTC+ - General",                           "Ann Noeker" '(LTC+ Pending A-H and I-Z)
 caseload_manager.add "Waivers",                                  "Ann Noeker"
