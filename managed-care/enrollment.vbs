@@ -142,43 +142,44 @@ plan_list = "Blue Plus"
 plan_list = plan_list+chr(9)+"Health Partners"
 plan_list = plan_list+chr(9)+"Hennepin Health PMAP"
 plan_list = plan_list+chr(9)+"Medica One"
+plan_list = plan_list+chr(9)+"Medica"
 'plan_list = plan_list+chr(9)+"UCare"
 
-contract_numb_health_partners = "A585713900"    ' Health Partners
-contract_numb_medica_one = "A390628400"         ' Medica One
-contract_numb_blue_plus = "A065813800"          ' Blue Plus
-contract_numb_hennepin_pmap = "A836618200"      ' Hennepin Health PMAP
-contract_numb_hennepin_snbc = "A965713400"      ' Hennepin Health SNBC
+contract_numb_health_partners   = "A585713900"      ' Health Partners
+contract_numb_medica_one        = "A390628400"      ' Medica One
+contract_numb_medica            = "A405713900"      ' Medica
+contract_numb_blue_plus         = "A065813800"      ' Blue Plus
+contract_numb_hennepin_pmap     = "A836618200"      ' Hennepin Health PMAP
+contract_numb_hennepin_snbc     = "A965713400"      ' Hennepin Health SNBC
 'Previous plans/codes
-contract_numb_old_ucare = "A565813600"          ' UCare - OLD CONTRACT
-contract_numb_ucare_pre_merge = "A390628400"    ' UCare - MERGED WITH MEDICA
-contract_numb_old_medica = "A405713900"         ' Medica - OLD CONTRACT
-contract_numb_united_health_care = "A168407400" ' United Healthcare
+contract_numb_old_ucare         = "A565813600"      ' UCare - OLD CONTRACT
+contract_numb_ucare_pre_merge   = "A390628400"      ' UCare - MERGED WITH MEDICA
+contract_numb_united_health_care = "A168407400"     ' United Healthcare
 
 function determine_plan_name(contract_code)
-    If contract_code = contract_numb_health_partners Then determine_plan_name = "Health Partners"
-    If contract_code = contract_numb_old_ucare Then determine_plan_name = "UCare - OLD CONTRACT"
+    If contract_code = contract_numb_health_partners    Then determine_plan_name = "Health Partners"
+    If contract_code = contract_numb_old_ucare          Then determine_plan_name = "UCare - OLD CONTRACT"
     ' If contract_code = contract_numb_ucare_pre_merge Then determine_plan_name = "UCare - PRE MERGE"           'this one is commented out because the contract code is duplicated.
-    If contract_code = contract_numb_medica_one Then determine_plan_name = "Medica One"
-    If contract_code = contract_numb_old_medica Then determine_plan_name = "Medica - OLD CONTRACT"
-    If contract_code = contract_numb_blue_plus Then determine_plan_name = "Blue Plus"
+    If contract_code = contract_numb_medica_one         Then determine_plan_name = "Medica One"
+    If contract_code = contract_numb_medica             Then determine_plan_name = "Medica"
+    If contract_code = contract_numb_blue_plus          Then determine_plan_name = "Blue Plus"
     If contract_code = contract_numb_united_health_care Then determine_plan_name = "United Healthcare"
-    If contract_code = contract_numb_hennepin_pmap Then determine_plan_name = "Hennepin Health PMAP"
-    If contract_code = contract_numb_hennepin_snbc Then determine_plan_name = "Hennepin Health SNBC"
+    If contract_code = contract_numb_hennepin_pmap      Then determine_plan_name = "Hennepin Health PMAP"
+    If contract_code = contract_numb_hennepin_snbc      Then determine_plan_name = "Hennepin Health SNBC"
     If determine_plan_name = "" Then determine_plan_name = "Unknown"
 end function
 
 function determine_contract_code(plan_name)
-    If plan_name = "Health Partners" Then determine_contract_code = contract_numb_health_partners
-    If plan_name = "Medica One" Then determine_contract_code = contract_numb_medica_one
-    If plan_name = "Blue Plus" Then determine_contract_code = contract_numb_blue_plus
-    If plan_name = "United Healthcare" Then determine_contract_code = contract_numb_united_health_care
-    If plan_name = "Hennepin Health PMAP" Then determine_contract_code = contract_numb_hennepin_pmap
-    If plan_name = "Hennepin Health SNBC" Then determine_contract_code = contract_numb_hennepin_snbc
+    If plan_name = "Health Partners"        Then determine_contract_code = contract_numb_health_partners
+    If plan_name = "Medica One"             Then determine_contract_code = contract_numb_medica_one
+    If plan_name = "Medica"                 Then determine_contract_code = contract_numb_medica
+    If plan_name = "Blue Plus"              Then determine_contract_code = contract_numb_blue_plus
+    If plan_name = "United Healthcare"      Then determine_contract_code = contract_numb_united_health_care
+    If plan_name = "Hennepin Health PMAP"   Then determine_contract_code = contract_numb_hennepin_pmap
+    If plan_name = "Hennepin Health SNBC"   Then determine_contract_code = contract_numb_hennepin_snbc
 
     'If plan_name = "UCare - OLD CONTRACT" Then determine_contract_code = contract_numb_old_ucare           'Keeping these here for easy reference
     'If plan_name = "UCare - PRE MERGE" Then determine_contract_code = contract_numb_ucare_pre_merge
-    'If plan_name = "Medica - OLD CONTRACT" Then determine_contract_code = contract_numb_old_medica
 end function
 
 'SCRIPT----------------------------------------------------------------------------------------------------
