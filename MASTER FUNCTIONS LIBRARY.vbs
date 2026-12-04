@@ -141,34 +141,34 @@ IF PRISM_script <> true then county_name = ""		'VKC NOTE 08/12/2016: ADDED IF...
 If ButtonPressed <> "" then ButtonPressed = ""		'Defines ButtonPressed if not previously defined, allowing scripts the benefit of not having to declare ButtonPressed all the time
 
 'All 10-day cutoff dates are provided in POLI/TEMP TE19.132
-IF CM_mo = "01" AND CM_yr = "26" THEN
-    ten_day_cutoff_date = #01/21/2026#
-ELSEIF CM_mo = "02" AND CM_yr = "26" THEN
-    ten_day_cutoff_date = #02/18/2026#
-ELSEIF CM_mo = "03" AND CM_yr = "26" THEN
-    ten_day_cutoff_date = #03/19/2026#
-ELSEIF CM_mo = "04" AND CM_yr = "26" THEN
-    ten_day_cutoff_date = #04/20/2026#
-ELSEIF CM_mo = "05" AND CM_yr = "26" THEN
-    ten_day_cutoff_date = #05/20/2026#
-ELSEIF CM_mo = "06" AND CM_yr = "26" THEN
-    ten_day_cutoff_date = #06/17/2026#
-ELSEIF CM_mo = "07" AND CM_yr = "26" THEN
-    ten_day_cutoff_date = #07/21/2026#
-ELSEIF CM_mo = "08" AND CM_yr = "26" THEN
-    ten_day_cutoff_date = #08/20/2026#
-ELSEIF CM_mo = "09" AND CM_yr = "26" THEN
-    ten_day_cutoff_date = #09/18/2026#
-ELSEIF CM_mo = "10" AND CM_yr = "26" THEN
-    ten_day_cutoff_date = #10/21/2026#
+IF CM_mo = "01" AND CM_yr = "27" THEN
+    ten_day_cutoff_date = #01/21/2027#
+ELSEIF CM_mo = "02" AND CM_yr = "27" THEN
+    ten_day_cutoff_date = #02/18/2027#
+ELSEIF CM_mo = "03" AND CM_yr = "27" THEN
+    ten_day_cutoff_date = #03/19/2027#
+ELSEIF CM_mo = "04" AND CM_yr = "27" THEN
+    ten_day_cutoff_date = #04/20/2027#
+ELSEIF CM_mo = "05" AND CM_yr = "27" THEN
+    ten_day_cutoff_date = #05/20/2027#
+ELSEIF CM_mo = "06" AND CM_yr = "27" THEN
+    ten_day_cutoff_date = #06/17/2027#
+ELSEIF CM_mo = "07" AND CM_yr = "27" THEN
+    ten_day_cutoff_date = #07/21/2027#
+ELSEIF CM_mo = "08" AND CM_yr = "27" THEN
+    ten_day_cutoff_date = #08/19/2027#
+ELSEIF CM_mo = "09" AND CM_yr = "27" THEN
+    ten_day_cutoff_date = #09/20/2027#
+ELSEIF CM_mo = "10" AND CM_yr = "27" THEN
+    ten_day_cutoff_date = #10/21/2027#
+ELSEIF CM_mo = "11" AND CM_yr = "27" THEN
+    ten_day_cutoff_date = #11/18/2027#
+ELSEIF CM_mo = "12" AND CM_yr = "27" THEN
+    ten_day_cutoff_date = #12/21/2027#
 ELSEIF CM_mo = "11" AND CM_yr = "26" THEN
     ten_day_cutoff_date = #11/18/2026#
 ELSEIF CM_mo = "12" AND CM_yr = "26" THEN
-    ten_day_cutoff_date = #12/21/2026#
-ELSEIF CM_mo = "11" AND CM_yr = "25" THEN
-    ten_day_cutoff_date = #11/18/2025#
-ELSEIF CM_mo = "12" AND CM_yr = "25" THEN
-    ten_day_cutoff_date = #12/19/2025#                              'last month of current year
+    ten_day_cutoff_date = #12/21/2026#                              'last month of current year
 ELSE
 	MsgBox "You have entered a date (" & CM_mo & "/" & CM_yr & ") not supported by this function. Please contact a scripts administrator to determine if the script requires updating.", vbInformation + vbSystemModal, "NOTICE"
 END IF
@@ -7070,31 +7070,32 @@ Function create_TIKL(TIKL_text, num_of_days, date_to_start, ten_day_adjust, TIKL
         If ten_day_adjust = True then
             TIKL_mo = right("0" & DatePart("m",    TIKL_date), 2) 'Creating new month and year variables to determine which ten day cut off date to use
             TIKL_yr = right(      DatePart("yyyy", TIKL_date), 2)
-
-            IF TIKL_mo = "01" AND TIKL_yr = "26" THEN
-                ten_day_cutoff = #01/21/2026#
-            ELSEIF TIKL_mo = "02" AND TIKL_yr = "26" THEN
-                ten_day_cutoff = #02/18/2026#
-            ELSEIF TIKL_mo = "03" AND TIKL_yr = "26" THEN
-                ten_day_cutoff = #03/19/2026#
-            ELSEIF TIKL_mo = "04" AND TIKL_yr = "26" THEN
-                ten_day_cutoff = #04/20/2026#
-            ELSEIF TIKL_mo = "05" AND TIKL_yr = "26" THEN
-                ten_day_cutoff = #05/20/2026#
-            ELSEIF TIKL_mo = "06" AND TIKL_yr = "26" THEN
-                ten_day_cutoff = #06/17/2026#
-            ELSEIF TIKL_mo = "07" AND TIKL_yr = "26" THEN
-                ten_day_cutoff = #07/21/2026#
-            ELSEIF TIKL_mo = "08" AND TIKL_yr = "26" THEN
-                ten_day_cutoff = #08/20/2026#
-            ELSEIF TIKL_mo = "09" AND TIKL_yr = "26" THEN
-                ten_day_cutoff = #09/18/2026#
-            ELSEIF TIKL_mo = "10" AND TIKL_yr = "26" THEN
-                ten_day_cutoff = #10/21/2026#
-            ELSEIF TIKL_mo = "11" AND TIKL_yr = "26" THEN
-                ten_day_cutoff = #11/18/2026#
-            ELSEIF TIKL_mo = "12" AND TIKL_yr = "26" THEN
+            IF TIKL_mo = "12" AND TIKL_yr = "26" THEN
                 ten_day_cutoff = #12/21/2026#
+            ELSEIF TIKL_mo = "01" AND TIKL_yr = "27" THEN
+                ten_day_cutoff = #01/21/2027#
+            ELSEIF TIKL_mo = "02" AND TIKL_yr = "27" THEN
+                ten_day_cutoff = #02/18/2027#
+            ELSEIF TIKL_mo = "03" AND TIKL_yr = "27" THEN
+                ten_day_cutoff = #03/19/2027#
+            ELSEIF TIKL_mo = "04" AND TIKL_yr = "27" THEN
+                ten_day_cutoff = #04/20/2027#
+            ELSEIF TIKL_mo = "05" AND TIKL_yr = "27" THEN
+                ten_day_cutoff = #05/20/2027#
+            ELSEIF TIKL_mo = "06" AND TIKL_yr = "27" THEN
+                ten_day_cutoff = #06/17/2027#
+            ELSEIF TIKL_mo = "07" AND TIKL_yr = "27" THEN
+                ten_day_cutoff = #07/21/2027#
+            ELSEIF TIKL_mo = "08" AND TIKL_yr = "27" THEN
+                ten_day_cutoff = #08/19/2027#
+            ELSEIF TIKL_mo = "09" AND TIKL_yr = "27" THEN
+                ten_day_cutoff = #09/20/2027#
+            ELSEIF TIKL_mo = "10" AND TIKL_yr = "27" THEN
+                ten_day_cutoff = #10/21/2027#
+            ELSEIF TIKL_mo = "11" AND TIKL_yr = "27" THEN
+                ten_day_cutoff = #11/18/2027#
+            ELSEIF TIKL_mo = "12" AND TIKL_yr = "27" THEN
+                ten_day_cutoff = #12/21/2027#
             ELSE
             	missing_date = True 'in case TIKL time spans exceed 10 day cut off calendar.
             END IF
@@ -7831,7 +7832,21 @@ function determine_thrifty_food_plan(footer_month, footer_year, hh_size, thrifty
 
   If IsNumeric(hh_size) = True Then							'error handling to ensure that HH size is a number
     hh_size = hh_size*1
-    If DateDiff("d", #10/1/2025#, month_to_review) >= 0 Then				'on or after 10/1/25
+
+    If DateDiff("d", #10/1/2026#, month_to_review) >= 0 Then			'on or after 10/1/26
+      If hh_size = 0 Then thrifty_food_plan = 0
+      If hh_size = 1 Then thrifty_food_plan = 306
+      If hh_size = 2 Then thrifty_food_plan = 562
+      If hh_size = 3 Then thrifty_food_plan = 808
+      If hh_size = 4 Then thrifty_food_plan = 1023
+      If hh_size = 5 Then thrifty_food_plan = 1217
+      If hh_size = 6 Then thrifty_food_plan = 1463
+      If hh_size = 7 Then thrifty_food_plan = 1616
+      If hh_size = 8 Then thrifty_food_plan = 1841
+
+      If hh_size > 8 Then thrifty_food_plan = 1841 + (225 * (hh_size-8))
+	  If hh_size > 17 Then thrifty_food_plan = 3887
+	ElseIf DateDiff("d", #10/1/2025#, month_to_review) >= 0 Then				'on or after 10/1/25
       If hh_size = 0 Then thrifty_food_plan = 0
       If hh_size = 1 Then thrifty_food_plan = 298
       If hh_size = 2 Then thrifty_food_plan = 546
@@ -7843,18 +7858,6 @@ function determine_thrifty_food_plan(footer_month, footer_year, hh_size, thrifty
       If hh_size = 8 Then thrifty_food_plan = 1789
 
       If hh_size > 8 Then thrifty_food_plan = 1789 + (218 * (hh_size-8))
-    ElseIf DateDiff("d", #10/1/2024#, month_to_review) >= 0 Then			'between 10/24-09/25
-      If hh_size = 0 Then thrifty_food_plan = 0
-      If hh_size = 1 Then thrifty_food_plan = 292
-      If hh_size = 2 Then thrifty_food_plan = 536
-      If hh_size = 3 Then thrifty_food_plan = 768
-      If hh_size = 4 Then thrifty_food_plan = 975
-      If hh_size = 5 Then thrifty_food_plan = 1158
-      If hh_size = 6 Then thrifty_food_plan = 1390
-      If hh_size = 7 Then thrifty_food_plan = 1536
-      If hh_size = 8 Then thrifty_food_plan = 1756
-
-      If hh_size > 8 Then thrifty_food_plan = 1756 + (220 * (hh_size-8))
     End If
   End If
 end function
