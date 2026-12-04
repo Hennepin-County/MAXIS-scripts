@@ -7832,19 +7832,8 @@ function determine_thrifty_food_plan(footer_month, footer_year, hh_size, thrifty
 
   If IsNumeric(hh_size) = True Then							'error handling to ensure that HH size is a number
     hh_size = hh_size*1
-    If DateDiff("d", #10/1/2025#, month_to_review) >= 0 Then				'on or after 10/1/25
-      If hh_size = 0 Then thrifty_food_plan = 0
-      If hh_size = 1 Then thrifty_food_plan = 298
-      If hh_size = 2 Then thrifty_food_plan = 546
-      If hh_size = 3 Then thrifty_food_plan = 785
-      If hh_size = 4 Then thrifty_food_plan = 994
-      If hh_size = 5 Then thrifty_food_plan = 1183
-      If hh_size = 6 Then thrifty_food_plan = 1421
-      If hh_size = 7 Then thrifty_food_plan = 1571
-      If hh_size = 8 Then thrifty_food_plan = 1789
 
-      If hh_size > 8 Then thrifty_food_plan = 1789 + (218 * (hh_size-8))
-    ElseIf DateDiff("d", #10/1/2026#, month_to_review) >= 0 Then			'on or after 10/1/26
+    If DateDiff("d", #10/1/2026#, month_to_review) >= 0 Then			'on or after 10/1/26
       If hh_size = 0 Then thrifty_food_plan = 0
       If hh_size = 1 Then thrifty_food_plan = 306
       If hh_size = 2 Then thrifty_food_plan = 562
@@ -7857,6 +7846,18 @@ function determine_thrifty_food_plan(footer_month, footer_year, hh_size, thrifty
 
       If hh_size > 8 Then thrifty_food_plan = 1841 + (225 * (hh_size-8))
 	  If hh_size > 17 Then thrifty_food_plan = 3887
+	ElseIf DateDiff("d", #10/1/2025#, month_to_review) >= 0 Then				'on or after 10/1/25
+      If hh_size = 0 Then thrifty_food_plan = 0
+      If hh_size = 1 Then thrifty_food_plan = 298
+      If hh_size = 2 Then thrifty_food_plan = 546
+      If hh_size = 3 Then thrifty_food_plan = 785
+      If hh_size = 4 Then thrifty_food_plan = 994
+      If hh_size = 5 Then thrifty_food_plan = 1183
+      If hh_size = 6 Then thrifty_food_plan = 1421
+      If hh_size = 7 Then thrifty_food_plan = 1571
+      If hh_size = 8 Then thrifty_food_plan = 1789
+
+      If hh_size > 8 Then thrifty_food_plan = 1789 + (218 * (hh_size-8))
     End If
   End If
 end function
