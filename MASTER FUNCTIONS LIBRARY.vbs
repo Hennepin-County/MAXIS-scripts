@@ -7843,18 +7843,19 @@ function determine_thrifty_food_plan(footer_month, footer_year, hh_size, thrifty
       If hh_size = 8 Then thrifty_food_plan = 1789
 
       If hh_size > 8 Then thrifty_food_plan = 1789 + (218 * (hh_size-8))
-    ElseIf DateDiff("d", #10/1/2024#, month_to_review) >= 0 Then			'between 10/24-09/25
+    ElseIf DateDiff("d", #10/1/2026#, month_to_review) >= 0 Then			'on or after 10/1/26
       If hh_size = 0 Then thrifty_food_plan = 0
-      If hh_size = 1 Then thrifty_food_plan = 292
-      If hh_size = 2 Then thrifty_food_plan = 536
-      If hh_size = 3 Then thrifty_food_plan = 768
-      If hh_size = 4 Then thrifty_food_plan = 975
-      If hh_size = 5 Then thrifty_food_plan = 1158
-      If hh_size = 6 Then thrifty_food_plan = 1390
-      If hh_size = 7 Then thrifty_food_plan = 1536
-      If hh_size = 8 Then thrifty_food_plan = 1756
+      If hh_size = 1 Then thrifty_food_plan = 306
+      If hh_size = 2 Then thrifty_food_plan = 562
+      If hh_size = 3 Then thrifty_food_plan = 808
+      If hh_size = 4 Then thrifty_food_plan = 1023
+      If hh_size = 5 Then thrifty_food_plan = 1217
+      If hh_size = 6 Then thrifty_food_plan = 1463
+      If hh_size = 7 Then thrifty_food_plan = 1616
+      If hh_size = 8 Then thrifty_food_plan = 1841
 
-      If hh_size > 8 Then thrifty_food_plan = 1756 + (220 * (hh_size-8))
+      If hh_size > 8 Then thrifty_food_plan = 1841 + (225 * (hh_size-8))
+	  If hh_size > 17 Then thrifty_food_plan = 3887
     End If
   End If
 end function
