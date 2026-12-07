@@ -478,13 +478,13 @@ Else
     'general maintenance
     If correct_caseload_type = "" Then
         If unknown_cash_pending = True or ga_status = "PENDING" or msa_status = "PENDING" or mfip_status = "PENDING" or SNAP_status = "PENDING" Then
-            If child_under_19_question = "Yes" Then
+            If child_under_19_question = "Yes" OR preg_person_on_case = True Then
                 correct_caseload_type = "Families - Pending"
             Else
                 correct_caseload_type = "Adults - Pending"
             End IF
         Else
-            If child_under_19_question = "Yes" Then
+            If child_under_19_question = "Yes" OR preg_person_on_case = True Then
                 correct_caseload_type = "Families Active"
             Else
                 correct_caseload_type = "Adults Active"
