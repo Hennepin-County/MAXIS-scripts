@@ -919,6 +919,7 @@ If running_from_ca_menu = True Then app_form_list = app_form_list+chr(9)+"Form o
 app_form_list = app_form_list+chr(9)+"No Application Required"
 
 app_facilities = "Monarch Facilities Contract"		'MONARCH
+app_facilities = app_facilities+chr(9)+"Andrew Residence"
 app_facilities = app_facilities+chr(9)+"Estates at Bloomington "			'MONARCH
 app_facilities = app_facilities+chr(9)+"Estates at Chateau"					'MONARCH
 app_facilities = app_facilities+chr(9)+"Estates at Excelsior"				'MONARCH
@@ -1190,7 +1191,7 @@ If caseload_contract_facility = "Ebenezer Care Center" Then caseload_contract_fa
 If caseload_contract_facility = "Ebenezer Loren on Park" Then caseload_contract_facility = "Ebenezer Care Center/ Martin Luther Care Center"
 If caseload_contract_facility = "Martin Luther Care Center" Then caseload_contract_facility = "Ebenezer Care Center/ Martin Luther Care Center"
 If caseload_contract_facility = "Meadow Woods" Then caseload_contract_facility = "Ebenezer Care Center/ Martin Luther Care Center"
-
+If caseload_contract_facility = "Andrew Residence" Then caseload_contract_facility = "Andrew Residence"
 If application_type = "App for MA for LTC - 3531" Then appears_ltc_checkbox = checked
 call find_correct_caseload(current_caseload, secondary_caseload, user_x_number, previous_pw, transfer_needed, correct_caseload_type, new_caseload, application_type, appears_ltc_checkbox, METS_retro_checkbox, TEFRA_check, caseload_contract_facility, case_has_child_under_19, case_has_guardian, age_of_memb_01, case_has_child_under_22, preg_person_on_case, addr_on_1800_faci_list, case_name, unknown_cash_pending, unknown_hc_pending, ga_status, msa_status, mfip_status, dwp_status, grh_status, snap_status, ma_status, msp_status, msp_type, emer_status, emer_type)
 

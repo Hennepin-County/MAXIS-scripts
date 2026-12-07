@@ -146,6 +146,7 @@ function gather_current_caseload(current_caseload, secondary_caseload, find_prev
 end function
 
 app_facilities = "Monarch Facilities Contract"		'MONARCH
+app_facilities = app_facilities+chr(9)+"Andrew Residence"
 app_facilities = app_facilities+chr(9)+"Estates at Bloomington "			'MONARCH
 app_facilities = app_facilities+chr(9)+"Estates at Chateau"					'MONARCH
 app_facilities = app_facilities+chr(9)+"Estates at Excelsior"				'MONARCH
@@ -394,7 +395,7 @@ Else
 
     'GRH/HS and 1800
     If correct_caseload_type = "" Then
-		If grh_status = "ACTIVE" or grh_status = "PENDING" or grh_status = "REIN" or hs_check = checked or faci_caseload_list <> "" Then
+		If grh_status = "ACTIVE" or grh_status = "PENDING" or grh_status = "REIN" or hs_check = checked or faci_caseload_list <> "" OR contracted_facility <> "" Then
 			correct_caseload_type = "GRH / HS"
 			population = "Adults"
 			If faci_caseload_list = "1800 Facility" Then
