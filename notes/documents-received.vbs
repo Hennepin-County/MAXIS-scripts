@@ -2064,62 +2064,67 @@ end function
 Dim shel_updated, hest_updated
 
 function diet_dialog()
-	EditBox 395, 0, 45, 15, diet_date_received
-	DropListBox 50, 35, 120, 15, HH_Memb_DropDown, diet_member_number
-	DropListBox 55, 70, 115, 20, ""+chr(9)+"01-High Protein"+chr(9)+"02-Controlled protein 40-60 grams"+chr(9)+"03-Controlled protein <40 grams"+chr(9)+"04-Low cholesterol"+chr(9)+"05-High residue"+chr(9)+"06-Pregnancy/Lactation"+chr(9)+"07-Gluten free"+chr(9)+"08-Lactose free"+chr(9)+"09-Anti-dumping"+chr(9)+"10-Hypoglycemic"+chr(9)+"11-Ketogenic", diet_1_dropdown
-	DropListBox 185, 70, 90, 15, ""+chr(9)+"N/A - Only 1 diet"+chr(9)+"Non-Overlapping"+chr(9)+"Overlapping"+chr(9)+"Mutually Exclusive"+chr(9)+"Blank", diet_relationship_1_dropdown
-	DropListBox 290, 70, 30, 15, ""+chr(9)+"Yes"+chr(9)+"No", diet_verif_1_dropdown
-	DropListBox 55, 85, 115, 20, ""+chr(9)+"01-High Protein"+chr(9)+"02-Controlled protein 40-60 grams"+chr(9)+"03-Controlled protein <40 grams"+chr(9)+"04-Low cholesterol"+chr(9)+"05-High residue"+chr(9)+"06-Pregnancy/Lactation"+chr(9)+"07-Gluten free"+chr(9)+"08-Lactose free"+chr(9)+"09-Anti-dumping"+chr(9)+"10-Hypoglycemic"+chr(9)+"11-Ketogenic", diet_2_dropdown
-	DropListBox 185, 85, 90, 15, ""+chr(9)+"N/A - Only 1 diet"+chr(9)+"Non-Overlapping"+chr(9)+"Overlapping"+chr(9)+"Mutually Exclusive"+chr(9)+"Blank", diet_relationship_2_dropdown
- 	DropListBox 290, 85, 30, 15, ""+chr(9)+"Yes"+chr(9)+"No", diet_verif_2_dropdown
-	DropListBox 55, 100, 115, 20, ""+chr(9)+"01-High Protein"+chr(9)+"02-Controlled protein 40-60 grams"+chr(9)+"03-Controlled protein <40 grams"+chr(9)+"04-Low cholesterol"+chr(9)+"05-High residue"+chr(9)+"06-Pregnancy/Lactation"+chr(9)+"07-Gluten free"+chr(9)+"08-Lactose free"+chr(9)+"09-Anti-dumping"+chr(9)+"10-Hypoglycemic"+chr(9)+"11-Ketogenic", diet_3_dropdown
-	DropListBox 185, 100, 90, 15, ""+chr(9)+"N/A - Only 1 diet"+chr(9)+"Non-Overlapping"+chr(9)+"Overlapping"+chr(9)+"Mutually Exclusive"+chr(9)+"Blank", diet_relationship_3_dropdown
-	DropListBox 290, 100, 30, 15, ""+chr(9)+"Yes"+chr(9)+"No", diet_verif_3_dropdown
-	DropListBox 55, 115, 115, 20, ""+chr(9)+"01-High Protein"+chr(9)+"02-Controlled protein 40-60 grams"+chr(9)+"03-Controlled protein <40 grams"+chr(9)+"04-Low cholesterol"+chr(9)+"05-High residue"+chr(9)+"06-Pregnancy/Lactation"+chr(9)+"07-Gluten free"+chr(9)+"08-Lactose free"+chr(9)+"09-Anti-dumping"+chr(9)+"10-Hypoglycemic"+chr(9)+"11-Ketogenic", diet_4_dropdown
-	DropListBox 185, 115, 90, 15, ""+chr(9)+"N/A - Only 1 diet"+chr(9)+"Non-Overlapping"+chr(9)+"Overlapping"+chr(9)+"Mutually Exclusive"+chr(9)+"Blank", diet_relationship_4_dropdown
-	DropListBox 290, 115, 30, 15, ""+chr(9)+"Yes"+chr(9)+"No", diet_verif_4_dropdown
-	DropListBox 55, 130, 115, 20, ""+chr(9)+"01-High Protein"+chr(9)+"02-Controlled protein 40-60 grams"+chr(9)+"03-Controlled protein <40 grams"+chr(9)+"04-Low cholesterol"+chr(9)+"05-High residue"+chr(9)+"06-Pregnancy/Lactation"+chr(9)+"07-Gluten free"+chr(9)+"08-Lactose free"+chr(9)+"09-Anti-dumping"+chr(9)+"10-Hypoglycemic"+chr(9)+"11-Ketogenic", diet_5_dropdown
-	DropListBox 185, 130, 90, 15, ""+chr(9)+"N/A - Only 1 diet"+chr(9)+"Non-Overlapping"+chr(9)+"Overlapping"+chr(9)+"Mutually Exclusive"+chr(9)+"Blank", diet_relationship_5_dropdown
-	DropListBox 290, 130, 30, 15, ""+chr(9)+"Yes"+chr(9)+"No", diet_verif_5_dropdown
-	DropListBox 55, 145, 115, 20, ""+chr(9)+"01-High Protein"+chr(9)+"02-Controlled protein 40-60 grams"+chr(9)+"03-Controlled protein <40 grams"+chr(9)+"04-Low cholesterol"+chr(9)+"05-High residue"+chr(9)+"06-Pregnancy/Lactation"+chr(9)+"07-Gluten free"+chr(9)+"08-Lactose free"+chr(9)+"09-Anti-dumping"+chr(9)+"10-Hypoglycemic"+chr(9)+"11-Ketogenic", diet_6_dropdown
-	DropListBox 185, 145, 90, 15, ""+chr(9)+"N/A - Only 1 diet"+chr(9)+"Non-Overlapping"+chr(9)+"Overlapping"+chr(9)+"Mutually Exclusive"+chr(9)+"Blank", diet_relationship_6_dropdown
-	DropListBox 290, 145, 30, 15, ""+chr(9)+"Yes"+chr(9)+"No", diet_verif_6_dropdown
-	DropListBox 55, 160, 115, 20, ""+chr(9)+"01-High Protein"+chr(9)+"02-Controlled protein 40-60 grams"+chr(9)+"03-Controlled protein <40 grams"+chr(9)+"04-Low cholesterol"+chr(9)+"05-High residue"+chr(9)+"06-Pregnancy/Lactation"+chr(9)+"07-Gluten free"+chr(9)+"08-Lactose free"+chr(9)+"09-Anti-dumping"+chr(9)+"10-Hypoglycemic"+chr(9)+"11-Ketogenic", diet_7_dropdown
-	DropListBox 185, 160, 90, 15, ""+chr(9)+"N/A - Only 1 diet"+chr(9)+"Non-Overlapping"+chr(9)+"Overlapping"+chr(9)+"Mutually Exclusive"+chr(9)+"Blank", diet_relationship_7_dropdown
-	DropListBox 290, 160, 30, 15, ""+chr(9)+"Yes"+chr(9)+"No", diet_verif_7_dropdown
-	DropListBox 55, 175, 115, 20, ""+chr(9)+"01-High Protein"+chr(9)+"02-Controlled protein 40-60 grams"+chr(9)+"03-Controlled protein <40 grams"+chr(9)+"04-Low cholesterol"+chr(9)+"05-High residue"+chr(9)+"06-Pregnancy/Lactation"+chr(9)+"07-Gluten free"+chr(9)+"08-Lactose free"+chr(9)+"09-Anti-dumping"+chr(9)+"10-Hypoglycemic"+chr(9)+"11-Ketogenic", diet_8_dropdown
-	DropListBox 185, 175, 90, 15, ""+chr(9)+"N/A - Only 1 diet"+chr(9)+"Non-Overlapping"+chr(9)+"Overlapping"+chr(9)+"Mutually Exclusive"+chr(9)+"Blank", diet_relationship_8_dropdown
-	DropListBox 290, 175, 30, 15, ""+chr(9)+"Yes"+chr(9)+"No", diet_verif_8_dropdown
-	EditBox 75, 195, 55, 15, diet_date_last_exam
-	DropListBox 135, 215, 35, 15, ""+chr(9)+"Yes"+chr(9)+"No"+chr(9)+"Blank", diet_treatment_plan_dropdown
-	EditBox 270, 215, 55, 15, diet_length_diet
-	DropListBox 55, 235, 60, 15, ""+chr(9)+"Approved"+chr(9)+"Denied"+chr(9)+"Incomplete", diet_status_dropdown
-	CheckBox 125, 235, 195, 10, "Check here to set TIKL for renewal", diet_tikl_checkbox
-	EditBox 50, 260, 290, 15, diet_comments
-	PushButton 5, 280, 80, 15, "CM23.12- Special Diets", diet_link_CM_special_diet
-    PushButton 95, 280, 115, 15, "Processing Special Diet Referrals", diet_SP_referrals
-	Text 5, 5, 220, 10, diet_form_name
-	Text 340, 5, 55, 10, "Document Date:"
-	Text 20, 40, 30, 10, "Member"
-	Text 20, 20, 325, 10, diet_mfip_msa_status
-	Text 55, 60, 85, 10, "Select Applicable Diet"
-	Text 185, 60, 95, 10, "Relationship between diets"
-	Text 300, 60, 15, 10, "Ver"
-	Text 30, 70, 20, 10, "Diet 1"
-	Text 30, 85, 20, 10, "Diet 2"
-	Text 30, 100, 20, 10, "Diet 3"
-	Text 30, 115, 20, 10, "Diet 4"
-	Text 30, 130, 20, 10, "Diet 5"
-	Text 30, 145, 20, 10, "Diet 6"
-	Text 30, 160, 20, 10, "Diet 7"
-	Text 30, 175, 20, 10, "Diet 8"
-	Text 15, 200, 60, 10, "Date of last exam"
-	Text 15, 220, 115, 10, "Is person following treament plan?"
-	Text 185, 220, 85, 10, "Length of Prescribed Diet"
-	Text 15, 240, 40, 10, "Diet status?"
-	Text 15, 265, 35, 10, "Comments"
+Text 260, 5, 55, 10, "Document Date:"
+  EditBox 315, 0, 45, 15, diet_date_received
+  Text 5, 15, 30, 10, "Member"
+  DropListBox 35, 15, 120, 15, "HH_Memb_DropDown", diet_member_number
+  Text 5, 5, 230, 10, "diet_mfip_msa_status"
+  Text 10, 40, 85, 10, "Select Applicable Diet:"
+  CheckBox 15, 60, 50, 10, "Antidumping", Antidumping_CheckBox
+  CheckBox 15, 80, 60, 10, "High Residue", High_Residue_CheckBox
+  CheckBox 15, 100, 65, 10, "Hypoglycemic", Hypoglycemic_CheckBox
+  CheckBox 15, 120, 50, 10, "Ketogenic", Ketogenic_CheckBox
+  CheckBox 15, 140, 50, 10, "Gluten Free", Gluten_Free_CheckBox
+  CheckBox 15, 160, 50, 10, "Lactose Free", Lactose_Free_CheckBox
+  CheckBox 15, 180, 70, 10, "Low Cholesterol", Low_Cholesterol_CheckBox
+  CheckBox 15, 200, 90, 10, "Pregnancy/Lactation", Pregnancy_Lactation_CheckBox
+  CheckBox 15, 220, 75, 10, "Protein Intake ", Protein_Intake_CheckBox
+  DropListBox 35, 245, 125, 15, "Select One:"+chr(9)+"Controlled Protein: 40-60 grams/day"+chr(9)+"Controlled Protein: Less than 40 grams/day"+chr(9)+"High Protein: Minimum 80 grams/day", Intake_Choice
+  Text 25, 235, 115, 10, "For Protein Intake Diet:"
+  Text 105, 40, 60, 15, "Date Prescribed:"
+  EditBox 110, 60, 45, 15, Anti_Diet_Date_Prescribed
+  EditBox 110, 80, 45, 15, HR_Date_Diet_Date_Prescribed
+  EditBox 110, 140, 45, 15, GF_Diet_Date_Prescribed
+  EditBox 110, 120, 45, 15, Keto_Diet_Date_Prescribed
+  EditBox 110, 100, 45, 15, Hypo_Diet_Date_Prescribed
+  EditBox 110, 160, 45, 15, LF_Diet_Date_Prescribed
+  EditBox 110, 180, 45, 15, Low_Diet_Date_Prescribed
+  EditBox 110, 200, 45, 15, Preg_Diet_Date_Prescribed
+  EditBox 110, 220, 45, 15, ProIn_Diet_Date_Prescribed
+  Text 15, 260, 295, 20, "If you have prescribed more than one diet, do any of the dietary components of those diets overlap?"
+  DropListBox 315, 260, 55, 15, "Yes"+chr(9)+"No", Diets_Overlap
+  EditBox 65, 280, 305, 25, Yes_Explain
+  Text 15, 285, 50, 10, "If yes, explain:"
+  Text 285, 30, 95, 15, "If Diet is Anticipated to End, End Date:"
+  CheckBox 210, 340, 195, 10, "Check here to set TIKL for renewal", diet_tikl_checkbox
+  ButtonGroup ButtonPressed
+    PushButton 5, 340, 80, 15, "CM23.12- Special Diets", diet_link_CM_special_diet
+    PushButton 90, 340, 115, 15, "Processing Special Diet Referrals", diet_SP_referrals
+  Text 185, 30, 95, 25, "If any diets overlap, select checkboxes for those diets:"
+  CheckBox 220, 60, 50, 10, "", Anti_Overlap
+  CheckBox 220, 80, 50, 10, "", HR_Overlap
+  CheckBox 220, 100, 50, 10, "", Hypo_Overlap
+  CheckBox 220, 120, 50, 10, "", Keto_Overlap
+  CheckBox 220, 140, 50, 10, "", Gluten_Overlap
+  CheckBox 220, 160, 50, 10, "", Lactose_Overlap
+  CheckBox 220, 180, 50, 10, "", Low_Overlap
+  CheckBox 220, 200, 50, 10, "", Preg_Overlap
+  CheckBox 220, 220, 50, 10, "", Protein_Overlap
+  EditBox 305, 60, 45, 15, Anti_End_Date
+  EditBox 305, 120, 45, 15, Keto_End_Date
+  EditBox 305, 100, 45, 15, Hypo_End_Date
+  EditBox 305, 80, 45, 15, HR_End_Date
+  EditBox 305, 140, 45, 15, Gluten_End_Date
+  EditBox 305, 160, 45, 15, Lac_End_Date
+  EditBox 305, 180, 45, 15, Low_End_Date
+  EditBox 305, 200, 45, 15, Preg_End_Date
+  EditBox 305, 220, 45, 15, Protein_End_Date
+  Text 15, 315, 145, 10, "Are any prescribed diets anticipated to end?"
+  DropListBox 165, 315, 60, 45, "Yes"+chr(9)+"No", Anticipated_To_End
+  Text 245, 315, 50, 10, "Diet Status?"
+  DropListBox 295, 315, 60, 45, "Approved"+chr(9)+"Denied", diet_status_dropdown
 end function
-Dim diet_date_received, diet_member_number, diet_mfip_msa_status, diet_1_dropdown, diet_2_dropdown, diet_3_dropdown, diet_4_dropdown, diet_5_dropdown, diet_6_dropdown, diet_7_dropdown, diet_8_dropdown, diet_relationship_1_dropdown, diet_relationship_2_dropdown, diet_relationship_3_dropdown, diet_relationship_4_dropdown, diet_relationship_5_dropdown, diet_relationship_6_dropdown, diet_relationship_7_dropdown, diet_relationship_8_dropdown, diet_verif_1_dropdown, diet_verif_2_dropdown, diet_verif_3_dropdown, diet_verif_4_dropdown, diet_verif_5_dropdown, diet_verif_6_dropdown, diet_verif_7_dropdown, diet_verif_8_dropdown, diet_date_last_exam, diet_treatment_plan_dropdown, diet_status_dropdown, diet_length_diet, diet_comments, diet_tikl_checkbox
+Dim diet_date_received, diet_member_number, diet_mfip_msa_status, Antidumping_CheckBox, High_Residue_CheckBox, Hypoglycemic_CheckBox, Ketogenic_CheckBox, Gluten_Free_CheckBox, Lactose_Free_CheckBox, Low_Cholesterol_CheckBox, Pregnancy_Lactation_CheckBox, Intake_Choice, Anti_Diet_Date_Prescribed, HR_Date_Diet_Date_Prescribed, GF_Diet_Date_Prescribed, Keto_Diet_Date_Prescribed, Hypo_Diet_Date_Prescribed, LF_Diet_Date_Prescribed, Low_Diet_Date_Prescribed, Preg_Diet_Date_Prescribed, ProIn_Diet_Date_Prescribed, Diets_Overlap, Yes_Explain, diet_tikl_checkbox, Anti_Overlap, HR_Overlap, Hypo_Overlap, Keto_Overlap, Gluten_Overlap, Lactose_Overlap, Low_Overlap, Preg_Overlap, Protein_Overlap, Anti_End_Date, Keto_End_Date, Hypo_End_Date, HR_End_Date, Gluten_End_Date, Lac_End_Date, Low_End_Date, Preg_End_Date, Protein_End_Date, Anticipated_To_End, diet_status_dropdown
 
 function other_dialog()
 	EditBox 395, 0, 45, 15, other_date_received
@@ -2165,7 +2170,7 @@ function dialog_movement() 	'Dialog movement handling for buttons displayed on t
 	If ButtonPressed = iaa_te021214_btn Then run "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe https://hennepin.sharepoint.com/:b:/r/sites/hs-es-poli-temp/Documents%203/TE%2002.12.14%20INTERIM%20ASSISTANCE%20REIMBURSEMENT%20INTERFACE.pdf?csf=1&web=1&e=tUXs96"
 	If ButtonPressed = iaa_smi_btn Then run "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe https://smi.dhs.state.mn.us/login"
 	If ButtonPressed = diet_link_CM_special_diet Then run "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe https://www.dhs.state.mn.us/main/idcplg?IdcService=GET_DYNAMIC_CONVERSION&RevisionSelectionMethod=LatestReleased&dDocName=cm_002312"
-	If ButtonPressed = diet_SP_referrals Then run "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe https://hennepin.sharepoint.com/teams/hs-es-manual/SitePages/Processing_Special_Diet_Referral.aspx"
+	If ButtonPressed = diet_SP_referrals Then run "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe https://hennepin.sharepoint.com/teams/hs-es-manual/sitepages/msa---special-needs-and-allowances.aspx?web=1"
 	If ButtonPressed = psn_CM1315_btn Then run "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe https://www.dhs.state.mn.us/main/idcplg?IdcService=GET_DYNAMIC_CONVERSION&RevisionSelectionMethod=LatestReleased&dDocName=CM_001315"
 	If ButtonPressed = psn_TE1817_btn Then run "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe https://hennepin.sharepoint.com/:b:/r/sites/hs-es-poli-temp/Documents%203/TE%2018.17%20ADULT%20GRH%20BASIS%20OF%20ELIGIBILITY.pdf?csf=1&web=1&e=7YWKmj"
 	If ButtonPressed = psn_hss_btn Then run "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe https://www.dhs.state.mn.us/main/idcplg?IdcService=GET_DYNAMIC_CONVERSION&RevisionSelectionMethod=LatestReleased&dDocName=DHS-316637"
@@ -2385,7 +2390,20 @@ function form_specific_error_handling()	'Error handling for main dialog of forms
 				If IsDate(diet_date_received) = FALSE Then diet_err_msg = diet_err_msg & vbNewLine & "* Enter a valid date for the Document Date."
 				If diet_member_number = "Select" Then diet_err_msg = diet_err_msg & vbNewLine & "* Select the resident for special diet."
 
-				'Handling to ensure a relationship is selected if a diet has been entered on the line
+				'Handling to ensure a if a diet is selected there is a prescribed date
+				If Antidumping_CheckBox = checked and Anti_Diet_Date_Prescribed = "" Then diet_err_msg = diet_err_msg & vbNewLine & "* Enter a date for the Anti-Dumping Diet Prescribed Date"
+				If High_Residue_CheckBox = checked and HR_Date_Diet_Date_Prescribed = "" Then diet_err_msg = diet_err_msg & vbNewLine & "* Enter a date for the High Residue Diet Prescribed Date"
+				If Hypoglycemic_CheckBox = checked and Hypo_Diet_Date_Prescribed = "" Then diet_err_msg = diet_err_msg & vbNewLine & "* Enter a date for the Hypoglycemic Diet Prescribed Date"
+				If Ketogenic_CheckBox = checked and Ketogenic_Diet_Date_Prescribed = "" Then diet_err_msg = diet_err_msg & vbNewLine & "* Enter a date for the Ketogenic Diet Prescribed Date"
+				If Gluten_Free_CheckBox	= checked and Gluten_Diet_Date_Prescribed = "" Then diet_err_msg = diet_err_msg & vbNewLine & "* Enter a date for the Gluten Free Diet Prescribed Date"
+				If Lactose_Free_CheckBox = checked and Lactose_Diet_Date_Prescribed = "" Then diet_err_msg = diet_err_msg & vbNewLine & "* Enter a date for the Lactose Free Diet Prescribed Date"
+				If Low_Cholesterol_CheckBox = checked and Low_Diet_Date_Prescribed = "" Then diet_err_msg = diet_err_msg & vbNewLine & "* Enter a date for the Low Cholesterol Diet Prescribed Date"
+				If Pregnancy_Lactation_CheckBox = checked and Preg_Diet_Date_Prescribed = "" Then diet_err_msg = diet_err_msg & vbNewLine & "* Enter a date for the Pregnancy/Lactation Diet Prescribed Date"
+				If Protein_Intake_CheckBox = checked and ProIn_Diet_Date_Prescribed = "" Then diet_err_msg = diet_err_msg & vbNewLine & "* Enter a date for the Protein Intake Diet Prescribed Date"
+				
+				'Handling to ensure a protein diet intake type is selected if protein intake diet is selected
+				If Protein_Intake_CheckBox = checked and Intake_Choice = "" Then diet_err_msg = diet_err_msg & vbNewLine & "* Select a Protein Intake Diet Type"
+
 				If diet_1_dropdown <>"" and diet_relationship_1_dropdown = "" Then diet_err_msg = diet_err_msg & vbNewLine & "* Select Diet 1 relationship"
 				If diet_2_dropdown <>"" and diet_relationship_2_dropdown = "" Then diet_err_msg = diet_err_msg & vbNewLine & "* Select Diet 2 relationship"
 				If diet_3_dropdown <>"" and diet_relationship_3_dropdown = "" Then diet_err_msg = diet_err_msg & vbNewLine & "* Select Diet 3 relationship"
