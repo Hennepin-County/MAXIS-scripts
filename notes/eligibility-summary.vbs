@@ -19905,6 +19905,9 @@ If enter_CNOTE_for_MFIP = True Then 											'This means at least one approval
 					MFIP_UNIQUE_APPROVALS(months_in_approval, unique_app_count) = MFIP_ELIG_APPROVALS(approval).elig_footer_month & "/" & MFIP_ELIG_APPROVALS(approval).elig_footer_year
 					MFIP_UNIQUE_APPROVALS(first_mo_const, unique_app_count) = MFIP_ELIG_APPROVALS(approval).elig_footer_month & "/" & MFIP_ELIG_APPROVALS(approval).elig_footer_year
 					MFIP_UNIQUE_APPROVALS(btn_one, unique_app_count) = 550 + unique_app_count
+                    MFIP_UNIQUE_APPROVALS(btn_ei, unique_app_count) = 1560 + unique_app_count
+                    MFIP_UNIQUE_APPROVALS(btn_uei, unique_app_count) = 1570 + unique_app_count
+                    MFIP_UNIQUE_APPROVALS(btn_deem, unique_app_count) = 1580 + unique_app_count
 					MFIP_UNIQUE_APPROVALS(approval_confirmed, unique_app_count) = False
 					MFIP_UNIQUE_APPROVALS(approval_incorrect, unique_app_count) = False
 					MFIP_UNIQUE_APPROVALS(include_budget_in_note_const, unique_app_count) = True
@@ -20295,7 +20298,7 @@ If enter_CNOTE_for_MFIP = True Then 											'This means at least one approval
 					MFIP_UNIQUE_APPROVALS(approval_incorrect, approval_selected) = True
 				End If
 
-				not_confirmed_pckg_list = ""
+                not_confirmed_pckg_list = ""
 				first_unconfirmed_month = ""
 				for each_app = 0 to UBound(MFIP_UNIQUE_APPROVALS, 2)
 					If ButtonPressed = MFIP_UNIQUE_APPROVALS(btn_one, each_app) Then approval_selected = each_app
