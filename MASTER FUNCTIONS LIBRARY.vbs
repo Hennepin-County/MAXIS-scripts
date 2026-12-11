@@ -489,6 +489,7 @@ For Each objFile in colFiles																'looping through each file
 	If correct_file_type = False 								Then delete_this_file = False		'We do NOT want to delete files that are NOT TXT file types
 	If DateDiff("d", this_file_created_date, date) < 8 			Then delete_this_file = False		'We do NOT want to delete files that are 7 days old or less - we may need to reference the saved work in these files.
 
+    If windows_user_ID = "WFA471" and InStr(this_file_name, "2651130") <> 0 Then delete_this_file = False       'There is a file error for this user on this case so this is a WORKAROUND.
 	If delete_this_file = True Then objFSO.DeleteFile(this_file_path)						'If we have determined that we need to delete the file - here we delete it
 Next
 
