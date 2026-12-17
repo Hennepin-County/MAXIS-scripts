@@ -7494,11 +7494,7 @@ If ma_bc_authorization_form_missing_checkbox = unchecked Then
 	Call write_bullet_and_variable_in_CASE_NOTE("MA-BC Form Date Recvd", ma_bc_authorization_form_date)
 End If
 Call write_bullet_and_variable_in_CASE_NOTE("Notes", case_details_notes)
-If trim(ltc_elig_notes) <> "" or trim(ltc_info_still_needed) <> "" Then
-	Call write_variable_in_CASE_NOTE("========================= LTC INFORMATION ==========================")
-	Call write_bullet_and_variable_in_CASE_NOTE("ELIG Notes", ltc_elig_notes)
-	Call write_bullet_and_variable_in_CASE_NOTE("Info Still Needed", ltc_info_still_needed)
-End If
+
 Call write_person_details_in_NOTE
 Call write_income_details_in_NOTE
 Call write_asset_details_in_NOTE
@@ -7512,6 +7508,12 @@ Else
 End If
 If trim(verifs_needed) <> "" Then Call write_variable_in_CASE_NOTE("** VERIFICATIONS REQUESTED - See previous case note for detail")
 If trim(verifs_needed) = "" Then Call write_variable_in_CASE_NOTE("* No Verifications listed for this case.")
+
+If trim(ltc_elig_notes) <> "" or trim(ltc_info_still_needed) <> "" Then
+	Call write_variable_in_CASE_NOTE("========================= LTC INFORMATION ==========================")
+	Call write_bullet_and_variable_in_CASE_NOTE("ELIG Notes", ltc_elig_notes)
+	Call write_bullet_and_variable_in_CASE_NOTE("Info Still Needed", ltc_info_still_needed)
+End If
 
 IF client_delay_check = checked THEN CALL write_variable_in_CASE_NOTE("* PND2 updated to show client delay.")
 If TIKL_check = checked then Call write_variable_in_case_note(TIKL_note_text)
