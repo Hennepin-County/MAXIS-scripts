@@ -6000,38 +6000,79 @@ If HC_form_name = "No Form - Ex Parte Determination" Then
 		'	Call create_outlook_email(email_from, email_recip, email_recip_CC, email_recip_bcc, email_subject, email_importance, include_flag, email_flag_text, email_flag_days, email_flag_reminder, email_flag_reminder_days, email_body, include_email_attachment, email_attachment_array, send_email)
 		'End If
 
-		' MsgBox "About to CASE NOTE AND TIKL"
+		'MsgBox "About to CASE NOTE AND TIKL"
+
+		'Updated using ONESource CASE/NOTE templates released in 2024
+		'Create array of MEMB Numbers of all ex_parte eligible members on case - to add to TIKL text of a mixed family case
+		Dim member_numbers_list_info()
+		Dim active_count
+
+		active_count = -1
+
+		For this_memb = 0 to ubound(MEMBER_INFO_ARRAY, 2)
+			If MEMBER_INFO_ARRAY(memb_active_hc_const, this_memb) = True Then
+				If MEMBER_INFO_ARRAY(HCMI_ex_parte_status, this_memb) = "Y" then
+					active_count = active_count + 1
+					ReDim Preserve member_numbers_list_info(active_count)
+					member_numbers_list_info(active_count) = MEMBER_INFO_ARRAY(memb_numb_const, this_memb)
+				End If
+			End If
+		Next
+
+		hh_list_memb_numbs = Join(member_numbers_list_info, " , ")
+
+		'Create text for Phase 1 TIKLs
+		Phase_1_TIKL_message_single = MEMBER_INFO_ARRAY(memb_name_const, current_memb) & " passed MA ex parte renewal attempt for " & elig_renewal_date & " renewal. Update any STAT panels as needed for renewal month and approve renewal for MEMB" & MEMBER_INFO_ARRAY(memb_numb_const, current_memb)
+		Phase_1_TIKL_message_mixed_family = MEMBER_INFO_ARRAY(memb_name_const, current_memb) & " passed MA ex parte attempt for " & elig_renewal_date & " renewal. Update any STAT panels as needed for renewal month and approve renewals for case members: " & hh_list_memb_numbs
+
+			msgBox "made it past tikl messages"
+
 		'If ex parte approved, create TIKL for 1st of processing month which is renewal month - 1
-		If ex_parte_determination = "Appears Ex Parte" Then Call create_TIKL("Phase 1 - The case has been evaluated for ex parte and appears to be ex parte on the information provided.", 0, DateAdd("M", -1, elig_renewal_date), False, TIKL_note_text)
+		If ex_parte_determination = "Appears Ex Parte" Then 
+			If mixed_household = true then
+				Call create_TIKL(Phase_1_TIKL_message_mixed_family, 0, DateAdd("M", -1, elig_renewal_date), False, TIKL_note_text)
+			Else
+				Call create_TIKL(Phase_1_TIKL_message_single, 0, DateAdd("M", -1, elig_renewal_date), False, TIKL_note_text)
+			End If
+		End If
+
+		elig_date_next_year = DateAdd("YYYY", 1, elig_renewal_date)
 
 		If ex_parte_determination = "Case Transfered Out of County" Then script_end_procedure("Case List updated with Ex parte Evaluation. No CASE/NOTE as case is not in Hennepin County.")
 		'Navigate to and start a new CASE NOTE
 		Call start_a_blank_case_note
 
-		'Add title to CASE NOTE
-		If ex_parte_determination = "Appears Ex Parte" AND mixed_household = True Then
-            CALL write_variable_in_case_note("*** EX PARTE DETERMINATION - MIXED HOUSEHOLD ***")
-        Else
-            CALL write_variable_in_case_note("*** EX PARTE DETERMINATION - " & UCASE(ex_parte_determination) & " ***")
-        End IF
 
 		'For ex parte approval, write information to case note
 		If ex_parte_determination = "Appears Ex Parte" Then
+			If mixed_household = true then
+				CALL write_variable_in_case_note("*** MA EX PARTE RENEWAL TEST PASSED FOR " & elig_renewal_date & " RENEWAL FOR " & MEMBER_INFO_ARRAY(memb_name_const, current_memb) & "  - MIXED HOUSEHOLD ***")
+			End If
+			If mixed_household = false then
+				  CALL write_variable_in_case_note("*** MA EX PARTE RENEWAL TEST PASSED FOR " & elig_renewal_date & " RENEWAL FOR " & MEMBER_INFO_ARRAY(memb_name_const, current_memb) & " ***")
+			End If	
+			Call write_variable_in_case_note("MEMB " & MEMBER_INFO_ARRAY(memb_number_const, current_memb) & " " & MEMBER_INFO_ARRAY(memb_name_const, current_memb) & " passed MA ex parte renewal test.")
+			Call write_variable_in_CASE_NOTE("Updated STAT panels and pushed STAT/REVW to " & elig_date_next_year & " so paper renewal will not be sent.")
 			CALL write_variable_in_case_note(TIKL_note_text)
-			CALL write_variable_in_case_note("Phase 1 - The case has been evaluated for ex parte and appears to be ex parte on the current case information.")
-			CALL write_variable_in_case_note("MA-ABD enrollees will be Ex Parte renewed if their income can be verified electronically without the need for residents to provide verifications.")
+			Call write_variable_in_CASE_NOTE("TIKL created for reminder to update panels in renewal month and approve renewal")
+			
+			' Note - will add asset information in here once the evaluation process is established
+			Call write_variable_in_CASE_NOTE("======")
 		End If
 
 
 		'For ex parte denial, write information to case note
 		If ex_parte_determination = "Cannot be Processed as Ex Parte" Then
-			CALL write_variable_in_case_note("Phase 1 - The case has been evaluated for ex parte and cannot be processed as Ex Parte Renewal based on the information provided.")
-			CALL write_bullet_and_variable_in_case_note("Reason for Denial", ex_parte_denial_explanation)
+			CALL write_variable_in_CASE_NOTE("*** MA EX PARTE RENEWAL TEST FAILED FOR " & elig_renewal_date & " RENEWAL FOR " & MEMBER_INFO_ARRAY(memb_name_const, this_memb) & " ***")
+			CALL write_variable_in_case_note(MEMBER_INFO_ARRAY(memb_name_const, this_memb) & " failed MA ex parte renewal test and will be sent " & elig_renewal_date & " paper renewal form.")
+			CALL write_bullet_and_variable_in_case_note("Does not qualify for ex parte renewal due to: ", ex_parte_denial_explanation)
 		End If
 
 		If ex_parte_determination = "Health Care has been Closed" Then
+			Call write_variable_in_CASE_NOTE("*** HC INACTIVE - EX PARTE RESULTS ***")
 			CALL write_variable_in_case_note("No renewal required on case as the Health Care is no longer active.")
 		End If
+		
 		'Noting individual HH member statuses
 		call write_variable_in_case_note("HH Members active on HC and member ex parte status:")
 		For this_memb = 0 to ubound(MEMBER_INFO_ARRAY, 2)
