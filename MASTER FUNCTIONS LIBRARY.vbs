@@ -11827,7 +11827,8 @@ Function non_actionable_dails(actionable_dail)
         instr(dail_msg, "- TRANS #") OR _
         instr(dail_msg, "RSDI UPDATED - (REF") OR _
         instr(dail_msg, "SSI UPDATED - (REF") OR _
-        instr(dail_msg, "MEMBER IS CHILD UNDER AGE 6 - ANNUAL HC NOTICE SENT") OR _
+		instr(dail_msg, "MERGED AND DFLN PANEL ADDED/UPDATED") OR _
+		instr(dail_msg, "HOUSEHOLD SIZE CHANGED - UPDATE RESI:INTERSTATE PMT STANDARD") OR _
         instr(dail_msg, "SNAP ABAWD ELIGIBILITY HAS EXPIRED, APPROVE NEW ELIG RESULTS") OR _
 		instr(dail_msg, "SNAP TLR ELIGIBILITY HAS EXPIRED") then
             actionable_dail = False
@@ -11894,6 +11895,7 @@ Function non_actionable_dails(actionable_dail)
         instr(dail_msg, "TRANSFERRED CASE IS WF1 ELIGIBLE - APPROVE NEW RESULTS TO") or _
         instr(dail_msg, "NEW FS VERSION MUST BE APPROVED. FUNDING TYPE HAS CHANGED") or _
         instr(dail_msg, "UNKNOWN RESULTS - CANNOT APPROVE") or _
+		(instr(dail_msg, "SPDN EXISTS FOR MEMB") and instr(dail_msg, "REVIEW MA-EPD ELIG PER 07/04 POLICY")) or _
         instr(dail_msg, "HAS EARNED INCOME GREATER THAN ZERO BUT NO TRAC PANEL") then
         if dail_month = this_month then
             actionable_dail = True
