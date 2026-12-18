@@ -207,6 +207,28 @@ function write_panel_to_MAXIS_ACUT(ACUT_shared, ACUT_heat, ACUT_air, ACUT_electr
 	transmit
 end function
 
+'--This function writes to AVSA to enable HC case approval
+Function write_panel_to_MAXIS_AVSA()
+
+	call navigate_to_MAXIS_screen("STAT", "AVSA")
+	call create_panel_if_nonexistent()
+		EMWriteScreen "1", 6, 14
+		EMWriteScreen reference_number, 6, 55
+		transmit
+		EMWriteScreen ssn_first, 8, 51
+		EMWriteScreen ssn_mid, 8, 55
+		EMWriteScreen ssn_end, 8, 58
+		EMWriteScreen "4", 13, 14
+		EMWriteScreen MEMB_last_name, 14, 14
+		EMWriteScreen MEMB_first_name, 14, 53
+		EMWriteScreen MEMB_mid_init, 14, 69
+		call create_MAXIS_friendly_date_with_YYYY(date, 0, 17, 28)
+		EMWriteScreen "V", 18, 28
+	transmit
+	PF3
+
+end Function
+
 '---This function writes the information for BILS.
 function write_panel_to_MAXIS_BILS(bils_1_ref_num, bils_1_serv_date, bils_1_serv_type, bils_1_gross_amt, bils_1_third_party, bils_1_verif, bils_1_bils_type, bils_2_ref_num, bils_2_serv_date, bils_2_serv_type, bils_2_gross_amt, bils_2_third_party, bils_2_verif, bils_2_bils_type, bils_3_ref_num, bils_3_serv_date, bils_3_serv_type, bils_3_gross_amt, bils_3_third_party, bils_3_verif, bils_3_bils_type, bils_4_ref_num, bils_4_serv_date, bils_4_serv_type, bils_4_gross_amt, bils_4_third_party, bils_4_verif, bils_4_bils_type, bils_5_ref_num, bils_5_serv_date, bils_5_serv_type, bils_5_gross_amt, bils_5_third_party, bils_5_verif, bils_5_bils_type, bils_6_ref_num, bils_6_serv_date, bils_6_serv_type, bils_6_gross_amt, bils_6_third_party, bils_6_verif, bils_6_bils_type, bils_7_ref_num, bils_7_serv_date, bils_7_serv_type, bils_7_gross_amt, bils_7_third_party, bils_7_verif, bils_7_bils_type, bils_8_ref_num, bils_8_serv_date, bils_8_serv_type, bils_8_gross_amt, bils_8_third_party, bils_8_verif, bils_8_bils_type, bils_9_ref_num, bils_9_serv_date, bils_9_serv_type, bils_9_gross_amt, bils_9_third_party, bils_9_verif, bils_9_bils_type)
 '--- This function writes to MAXIS in Krabappel only
@@ -2276,15 +2298,20 @@ function write_panel_to_MAXIS_UNEA(unea_number, unea_inc_type, unea_inc_verif, u
 		END IF
 	END IF
 
+
 	'=====determines if the benefit month is current month + 1 and dumps information into the HC income estimator
-	IF (bene_month * 1) = (datepart("M", date) + 1) THEN		'<===== "bene_month * 1" is needed to convert bene_month from a string to a useable number
+	'=== This had to be updated because the original logic only checked the month, which caused HC cases where the CM+1 was January to fail
+	If CInt(bene_month) = Month(DateAdd("m", 1, Date)) And CInt(bene_year) = CInt(Right(Year(DateAdd("m", 1, Date)), 2)) Then
+
 		Call write_value_and_transmit("X", 6, 56)
-		EMWriteScreen "________", 9, 65
+
+		Call clear_line_of_text(9, 65)
 		EMWriteScreen unea_inc_amount, 9, 65
 		EMWriteScreen unea_pay_freq, 10, 63
 		transmit
-		transmit
-	END IF
+
+	End If
+
 	Transmit
   	EMReadScreen warning_check, 7, 24, 2 'This checks for an error with COLA field being blank
   	IF warning_check = "WARNING" THEN transmit
@@ -4507,6 +4534,9 @@ For each MAXIS_case_number in case_number_array
 				CALL write_panel_to_MAXIS_WKEX(WKEX_program, WKEX_fed_tax_retro, WKEX_fed_tax_prosp, WKEX_fed_tax_verif, WKEX_state_tax_retro, WKEX_state_tax_prosp, WKEX_state_tax_verif, WKEX_fica_retro, WKEX_fica_prosp, WKEX_fica_verif, WKEX_tran_retro, WKEX_tran_prosp, WKEX_tran_verif, WKEX_tran_imp_rel, WKEX_meals_retro, WKEX_meals_prosp, WKEX_meals_verif, WKEX_meals_imp_rel, WKEX_uniforms_retro, WKEX_uniforms_prosp, WKEX_uniforms_verif, WKEX_uniforms_imp_rel, WKEX_tools_retro, WKEX_tools_prosp, WKEX_tools_verif, WKEX_tools_imp_rel, WKEX_dues_retro, WKEX_dues_prosp, WKEX_dues_verif, WKEX_dues_imp_rel, WKEX_othr_retro, WKEX_othr_prosp, WKEX_othr_verif, WKEX_othr_imp_rel, WKEX_HC_Exp_Fed_Tax, WKEX_HC_Exp_State_Tax, WKEX_HC_Exp_FICA, WKEX_HC_Exp_Tran, WKEX_HC_Exp_Tran_imp_rel, WKEX_HC_Exp_Meals, WKEX_HC_Exp_Meals_Imp_Rel, WKEX_HC_Exp_Uniforms, WKEX_HC_Exp_Uniforms_Imp_Rel, WKEX_HC_Exp_Tools, WKEX_HC_Exp_Tools_Imp_Rel, WKEX_HC_Exp_Dues, WKEX_HC_Exp_Dues_Imp_Rel, WKEX_HC_Exp_Othr, WKEX_HC_Exp_Othr_Imp_Rel)
 				STATS_manualtime = STATS_manualtime + 20
 			END IF
+			If HC_application = true then
+				Call write_panel_to_MAXIS_AVSA()
+			End if
 		NEXT
 	' LOOP UNTIL benefit_month = future_month
 	Next
