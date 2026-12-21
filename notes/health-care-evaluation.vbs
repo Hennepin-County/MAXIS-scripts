@@ -6074,10 +6074,8 @@ If HC_form_name = "No Form - Ex Parte Determination" Then
     				Call write_bullet_and_variable_in_CASE_NOTE("Income Information: ", INCOME_ARRAY(inc_panel_name, each_income) & " Income - Gross Amount $ " & INCOME_ARRAY(inc_prosp_amt, each_income) & " - Verif: " &	INCOME_ARRAY(inc_verif, each_income))
     			End If
 			Next
-
-			Call write_variable_in_CASE_NOTE("======")
-
 			Call write_bullet_and_variable_in_CASE_NOTE("Waiver Information: ", MEMBER_INFO_ARRAY(DISA_waiver_info, current_memb))
+			Call write_variable_in_CASE_NOTE("======")
 			If spdwn_exists = true then
 				Call write_variable_in_CASE_NOTE("A spenddown exists on this case")
 			End If
