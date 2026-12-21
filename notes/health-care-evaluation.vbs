@@ -3419,7 +3419,7 @@ function write_income_details_in_NOTE()
 
 		End If
 	Next
-	Call write_bullet_and_variable_in_CASE_NOTE("Selt Emp Info", EDITBOX_ARRAY(STAT_INFORMATION(month_ind).stat_busi_general_notes))
+	Call write_bullet_and_variable_in_CASE_NOTE("Self Emp Info", EDITBOX_ARRAY(STAT_INFORMATION(month_ind).stat_busi_general_notes))
 
 
 	For each_memb = 0 to UBound(STAT_INFORMATION(month_ind).stat_memb_ref_numb)
@@ -4395,6 +4395,7 @@ If HC_form_name = "No Form - Ex Parte Determination" Then
 	Const memb_smi_numb_const	= 13
 	Const Memb_ex_parte_status  = 14
 
+
 	Const MEDI_expt_exists_const= 20
 	Const MEDI_update_date		= 21
 	Const MEDI_Part_A_begin		= 22
@@ -4572,9 +4573,20 @@ If HC_form_name = "No Form - Ex Parte Determination" Then
 
 				If hc_prog_status = "ACTIVE" Then			'If HC is currently active, we need to read more details about the program/eligibility
 					clt_hc_prog = trim(clt_hc_prog)			'formatting this to remove whitespace
-					If clt_hc_prog <> "NO V" AND clt_hc_prog <> "NO R" and clt_hc_prog <> "" Then		'these are non-hc persons
+					If clt_hc_prog <> "NO V" AND clt_hc_prog <> "NO R" and clt_hc_prog <> "" Then		'these are non-hc persons					
+					Call write_value_and_transmit("X", hc_row, 26)									'opening the ELIG detail spans
+						If clt_hc_prog = "MA" then
+							EMWriteScreen "X", 18, 3
+							transmit
+							EMReadScreen spdwn_text, 15, 6, 39
+							If InStr(spdwn_text, "NO SPENDDOWN") then
+								spdwn_exists = false
+							Else
+								spdwn_exists = true
+							End If	
+							MsgBox spdwn_exists	
+						End If
 
-						Call write_value_and_transmit("X", hc_row, 26)									'opening the ELIG detail spans
 						If clt_hc_prog = "QMB" or clt_hc_prog = "SLMB" or clt_hc_prog = "QI1" Then		'If it is an MSP, we want to read the type only from a specific place
 							elig_msp_prog = clt_hc_prog
 							EMReadScreen pers_type, 2, 6, 56
@@ -6004,6 +6016,8 @@ If HC_form_name = "No Form - Ex Parte Determination" Then
 
 		'Updated using ONESource CASE/NOTE templates released in 2024
 		'Create array of MEMB Numbers of all ex_parte eligible members on case - to add to TIKL text of a mixed family case
+		
+		
 		Dim member_numbers_list_info()
 		Dim active_count
 
@@ -6014,7 +6028,7 @@ If HC_form_name = "No Form - Ex Parte Determination" Then
 				If MEMBER_INFO_ARRAY(HCMI_ex_parte_status, this_memb) = "Y" then
 					active_count = active_count + 1
 					ReDim Preserve member_numbers_list_info(active_count)
-					member_numbers_list_info(active_count) = MEMBER_INFO_ARRAY(memb_numb_const, this_memb)
+					member_numbers_list_info(active_count) = MEMBER_INFO_ARRAY(memb_ref_numb_const, this_memb)
 				End If
 			End If
 		Next
@@ -6022,10 +6036,9 @@ If HC_form_name = "No Form - Ex Parte Determination" Then
 		hh_list_memb_numbs = Join(member_numbers_list_info, " , ")
 
 		'Create text for Phase 1 TIKLs
-		Phase_1_TIKL_message_single = MEMBER_INFO_ARRAY(memb_name_const, current_memb) & " passed MA ex parte renewal attempt for " & elig_renewal_date & " renewal. Update any STAT panels as needed for renewal month and approve renewal for MEMB" & MEMBER_INFO_ARRAY(memb_numb_const, current_memb)
+		Phase_1_TIKL_message_single = MEMBER_INFO_ARRAY(memb_name_const, current_memb) & " passed MA ex parte renewal attempt for " & elig_renewal_date & " renewal. Update any STAT panels as needed for renewal month and approve renewal for MEMB" & MEMBER_INFO_ARRAY(memb_ref_numb_const, current_memb)
 		Phase_1_TIKL_message_mixed_family = MEMBER_INFO_ARRAY(memb_name_const, current_memb) & " passed MA ex parte attempt for " & elig_renewal_date & " renewal. Update any STAT panels as needed for renewal month and approve renewals for case members: " & hh_list_memb_numbs
 
-			msgBox "made it past tikl messages"
 
 		'If ex parte approved, create TIKL for 1st of processing month which is renewal month - 1
 		If ex_parte_determination = "Appears Ex Parte" Then 
@@ -6051,13 +6064,23 @@ If HC_form_name = "No Form - Ex Parte Determination" Then
 			If mixed_household = false then
 				  CALL write_variable_in_case_note("*** MA EX PARTE RENEWAL TEST PASSED FOR " & elig_renewal_date & " RENEWAL FOR " & MEMBER_INFO_ARRAY(memb_name_const, current_memb) & " ***")
 			End If	
-			Call write_variable_in_case_note("MEMB " & MEMBER_INFO_ARRAY(memb_number_const, current_memb) & " " & MEMBER_INFO_ARRAY(memb_name_const, current_memb) & " passed MA ex parte renewal test.")
+			Call write_variable_in_case_note("MEMB " & MEMBER_INFO_ARRAY(memb_ref_numb_const, current_memb) & " " & MEMBER_INFO_ARRAY(memb_name_const, current_memb) & " passed MA ex parte renewal test.")
 			Call write_variable_in_CASE_NOTE("Updated STAT panels and pushed STAT/REVW to " & elig_date_next_year & " so paper renewal will not be sent.")
 			CALL write_variable_in_case_note(TIKL_note_text)
-			Call write_variable_in_CASE_NOTE("TIKL created for reminder to update panels in renewal month and approve renewal")
-			
-			' Note - will add asset information in here once the evaluation process is established
+			Call write_variable_in_CASE_NOTE("====")
+
+			For each_income = 0 To UBound(INCOME_ARRAY, 2)
+    			If INCOME_ARRAY(inc_ref_numb, each_income) = MEMBER_INFO_ARRAY(memb_ref_numb_const, current_memb) Then
+    				Call write_bullet_and_variable_in_CASE_NOTE("Income Information: ", INCOME_ARRAY(inc_panel_name, each_income) & " Income - Gross Amount $ " & INCOME_ARRAY(inc_prosp_amt, each_income) & " - Verif: " &	INCOME_ARRAY(inc_verif, each_income))
+    			End If
+			Next
+
 			Call write_variable_in_CASE_NOTE("======")
+
+			Call write_bullet_and_variable_in_CASE_NOTE("Waiver Information: ", MEMBER_INFO_ARRAY(DISA_waiver_info, current_memb))
+			If spdwn_exists = true then
+				Call write_variable_in_CASE_NOTE("A spenddown exists on this case")
+			End If
 		End If
 
 
