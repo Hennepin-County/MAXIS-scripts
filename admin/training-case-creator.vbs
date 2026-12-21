@@ -211,13 +211,25 @@ end function
 Function write_panel_to_MAXIS_AVSA()
 
 	call navigate_to_MAXIS_screen("STAT", "AVSA")
+	EMReadScreen avsa_check, 4, 2, 59
+	If avsa_check <> "AVSA" then
+		call MAXIS_background_check()
+		call navigate_to_MAXIS_screen("STAT", "AVSA")
+	End if
+	
 	call create_panel_if_nonexistent()
 		EMWriteScreen "1", 6, 14
 		EMWriteScreen reference_number, 6, 55
 		transmit
-		EMWriteScreen ssn_first, 8, 51
-		EMWriteScreen ssn_mid, 8, 55
-		EMWriteScreen ssn_end, 8, 58
+		EMSetCursor 3, 13
+		PF1
+		EMReadScreen avsa_ssn_first, 3, 5, 44
+		EMReadScreen avsa_ssn_mid, 2, 5, 48
+		EMReadScreen avsa_ssn_end, 4, 5, 51
+		PF3
+		EMWriteScreen avsa_ssn_first, 8, 51
+		EMWriteScreen avsa_ssn_mid, 8, 55
+		EMWriteScreen avsa_ssn_end, 8, 58
 		EMWriteScreen "4", 13, 14
 		EMWriteScreen MEMB_last_name, 14, 14
 		EMWriteScreen MEMB_first_name, 14, 53
@@ -3997,6 +4009,10 @@ For each MAXIS_case_number in case_number_array
 			call write_panel_to_MAXIS_ACUT(ACUT_shared, ACUT_heat, ACUT_air, ACUT_electric, ACUT_fuel, ACUT_garbage, ACUT_water, ACUT_sewer, ACUT_other, ACUT_phone, ACUT_heat_verif, ACUT_air_verif, ACUT_electric_verif, ACUT_fuel_verif, ACUT_garbage_verif, ACUT_water_verif, ACUT_sewer_verif, ACUT_other_verif)
 			STATS_manualtime = STATS_manualtime + 20
 		END IF
+		'AVSA, if there's an active HC case
+		If HC_application = true then
+				Call write_panel_to_MAXIS_AVSA()
+		End if
 		'BILS
 		IF BILS_bill_1_ref_num <> "" THEN
 			CALL write_panel_to_MAXIS_BILS(BILS_bill_1_ref_num, BILS_bill_1_serv_date, BILS_bill_1_serv_type, BILS_bill_1_gross_amt, BILS_bill_1_third_party, BILS_bill_1_verif, BILS_bill_1_BILS_type, BILS_bill_2_ref_num, BILS_bill_2_serv_date, BILS_bill_2_serv_type, BILS_bill_2_gross_amt, BILS_bill_2_third_party, BILS_bill_2_verif, BILS_bill_2_BILS_type, BILS_bill_3_ref_num, BILS_bill_3_serv_date, BILS_bill_3_serv_type, BILS_bill_3_gross_amt, BILS_bill_3_third_party, BILS_bill_3_verif, BILS_bill_3_BILS_type, BILS_bill_4_ref_num, BILS_bill_4_serv_date, BILS_bill_4_serv_type, BILS_bill_4_gross_amt, BILS_bill_4_third_party, BILS_bill_4_verif, BILS_bill_4_BILS_type, BILS_bill_5_ref_num, BILS_bill_5_serv_date, BILS_bill_5_serv_type, BILS_bill_5_gross_amt, BILS_bill_5_third_party, BILS_bill_5_verif, BILS_bill_5_BILS_type, BILS_bill_6_ref_num, BILS_bill_6_serv_date, BILS_bill_6_serv_type, BILS_bill_6_gross_amt, BILS_bill_6_third_party, BILS_bill_6_verif, BILS_bill_6_BILS_type, BILS_bill_7_ref_num, BILS_bill_7_serv_date, BILS_bill_7_serv_type, BILS_bill_7_gross_amt, BILS_bill_7_third_party, BILS_bill_7_verif, BILS_bill_7_BILS_type, BILS_bill_8_ref_num, BILS_bill_8_serv_date, BILS_bill_8_serv_type, BILS_bill_8_gross_amt, BILS_bill_8_third_party, BILS_bill_8_verif, BILS_bill_8_BILS_type, BILS_bill_9_ref_num, BILS_bill_9_serv_date, BILS_bill_9_serv_type, BILS_bill_9_gross_amt, BILS_bill_9_third_party, BILS_bill_9_verif, BILS_bill_9_BILS_type)
@@ -4472,6 +4488,10 @@ For each MAXIS_case_number in case_number_array
 			WKEX_HC_Exp_Othr_Imp_Rel = objExcel.Cells(WKEX_starting_excel_row + 48, current_excel_col).Value
 
 			'---Below are all the panels that need to be updated for each benefit month.
+			'AVSA, if there's an active HC case
+			If HC_application = true then
+					Call write_panel_to_MAXIS_AVSA()
+			End if
 			'BUSI
 			If BUSI_type <> "" then
 				call write_panel_to_MAXIS_BUSI(busi_type, busi_start_date, busi_end_date, busi_cash_total_retro, busi_cash_total_prosp, busi_cash_total_ver, busi_IV_total_prosp, busi_IV_total_ver, busi_snap_total_retro, busi_snap_total_prosp, busi_snap_total_ver, busi_hc_total_prosp_a, busi_hc_total_ver_a, busi_hc_total_prosp_b, busi_hc_total_ver_b, busi_cash_exp_retro, busi_cash_exp_prosp, busi_cash_exp_ver, busi_IV_exp_prosp, busi_IV_exp_ver, busi_snap_exp_retro, busi_snap_exp_prosp, busi_snap_exp_ver, busi_hc_exp_prosp_a, busi_hc_exp_ver_a, busi_hc_exp_prosp_b, busi_hc_exp_ver_b, busi_retro_hours, busi_prosp_hours, busi_hc_total_est_a, busi_hc_total_est_b, busi_hc_exp_est_a, busi_hc_exp_est_b, busi_hc_hours_est)
@@ -4534,9 +4554,6 @@ For each MAXIS_case_number in case_number_array
 				CALL write_panel_to_MAXIS_WKEX(WKEX_program, WKEX_fed_tax_retro, WKEX_fed_tax_prosp, WKEX_fed_tax_verif, WKEX_state_tax_retro, WKEX_state_tax_prosp, WKEX_state_tax_verif, WKEX_fica_retro, WKEX_fica_prosp, WKEX_fica_verif, WKEX_tran_retro, WKEX_tran_prosp, WKEX_tran_verif, WKEX_tran_imp_rel, WKEX_meals_retro, WKEX_meals_prosp, WKEX_meals_verif, WKEX_meals_imp_rel, WKEX_uniforms_retro, WKEX_uniforms_prosp, WKEX_uniforms_verif, WKEX_uniforms_imp_rel, WKEX_tools_retro, WKEX_tools_prosp, WKEX_tools_verif, WKEX_tools_imp_rel, WKEX_dues_retro, WKEX_dues_prosp, WKEX_dues_verif, WKEX_dues_imp_rel, WKEX_othr_retro, WKEX_othr_prosp, WKEX_othr_verif, WKEX_othr_imp_rel, WKEX_HC_Exp_Fed_Tax, WKEX_HC_Exp_State_Tax, WKEX_HC_Exp_FICA, WKEX_HC_Exp_Tran, WKEX_HC_Exp_Tran_imp_rel, WKEX_HC_Exp_Meals, WKEX_HC_Exp_Meals_Imp_Rel, WKEX_HC_Exp_Uniforms, WKEX_HC_Exp_Uniforms_Imp_Rel, WKEX_HC_Exp_Tools, WKEX_HC_Exp_Tools_Imp_Rel, WKEX_HC_Exp_Dues, WKEX_HC_Exp_Dues_Imp_Rel, WKEX_HC_Exp_Othr, WKEX_HC_Exp_Othr_Imp_Rel)
 				STATS_manualtime = STATS_manualtime + 20
 			END IF
-			If HC_application = true then
-				Call write_panel_to_MAXIS_AVSA()
-			End if
 		NEXT
 	' LOOP UNTIL benefit_month = future_month
 	Next
