@@ -11736,23 +11736,7 @@ Function non_actionable_dails(actionable_dail)
     next_month = CM_plus_1_mo & " " & CM_plus_1_yr
 
     actionable_dail = True    'Defaulting to True
-
-    'Normalize the 8-character DAIL month field before classifying the message.
-    dail_month = Trim(Replace(dail_month, "_", " "))
-    Do While InStr(dail_month, "  ") > 0
-        dail_month = Replace(dail_month, "  ", " ")
-    Loop
-
-    'This SPDN message is only actionable in the current eligibility month.
-    'Handle it before DAIL type and general keyword branches can override the rule.
-    If InStr(dail_msg, "SPDN EXISTS FOR MEMB") > 0 AND _
-       InStr(dail_msg, "REVIEW MA-EPD ELIG PER 07/04 POLICY") > 0 Then
-        If dail_month = this_month Then
-            actionable_dail = True
-        Else
-            actionable_dail = False
-        End If
-    ElseIf instr(dail_msg, "AMT CHILD SUPP MOD/ORD") OR _
+    If instr(dail_msg, "AMT CHILD SUPP MOD/ORD") OR _
         instr(dail_msg, "AP OF CHILD REF NBR:") OR _
         instr(dail_msg, "ADDRESS DIFFERS W/ CS RECORDS:") OR _
         instr(dail_msg, "AMOUNT AS UNEARNED INCOME IN LBUD IN THE MONTH") OR _
