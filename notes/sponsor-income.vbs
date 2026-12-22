@@ -87,10 +87,10 @@ Do
       EditBox 40, 100, 55, 15, primary_sponsor_unearned_income
       Text 120, 105, 30, 10, "Spousal:"
       EditBox 150, 100, 55, 15, spousal_sponsor_unearned_income
-      Text 20, 125, 60, 10, "Sponsor HH size:"
-      EditBox 80, 130, 15, 15, sponsor_HH_size
-      Text 105, 135, 90, 10, "# of sponsored immigrants:"
-      EditBox 190, 130, 15, 15, number_of_sponsored_immigrants
+        Text 5, 135, 60, 10, "Sponsor HH size:"
+        EditBox 65, 130, 20, 15, sponsor_HH_size
+        Text 90, 135, 90, 10, "# of sponsored immigrants:"
+        EditBox 185, 130, 20, 15, number_of_sponsored_immigrants
       Text 5, 155, 60, 10, "Worker signature:"
       EditBox 65, 150, 140, 15, worker_signature
       ButtonGroup ButtonPressed
