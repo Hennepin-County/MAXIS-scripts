@@ -6071,21 +6071,25 @@ If HC_form_name = "No Form - Ex Parte Determination" Then
 				If MEMBER_INFO_ARRAY(memb_active_hc_const, memb) = True And MEMBER_INFO_ARRAY(HCMI_ex_parte_status, memb) = "Y" Then
 					If mixed_household = true then
 						CALL write_variable_in_case_note("*** MA EX PARTE RENEWAL TEST PASSED FOR " & elig_renewal_date & " RENEWAL FOR " & MEMBER_INFO_ARRAY(memb_name_const, memb) & " - MIXED HOUSEHOLD ***")
+						call write_variable_in_CASE_NOTE("Eligibility renewal and income/asset renewal dates were not pushed out for this case due to other case members requiring a renewal form.")
 					Else
 						CALL write_variable_in_case_note("*** MA EX PARTE RENEWAL TEST PASSED FOR " & elig_renewal_date & " RENEWAL FOR " & MEMBER_INFO_ARRAY(memb_name_const, memb) & " ***")
+						Call write_variable_in_CASE_NOTE("Updated STAT panels and pushed STAT/REVW to " & elig_date_next_year & " so paper renewal will not be sent.")
 					End If
 					Call write_variable_in_case_note("MEMB " & MEMBER_INFO_ARRAY(memb_ref_numb_const, memb) & " " & MEMBER_INFO_ARRAY(memb_name_const, memb) & " passed MA ex parte renewal test.")
-					Call write_variable_in_CASE_NOTE("Updated STAT panels and pushed STAT/REVW to " & elig_date_next_year & " so paper renewal will not be sent.")
 					CALL write_variable_in_case_note(TIKL_note_text)
 					Call write_variable_in_CASE_NOTE("====")
+        			member_income_found = False
 
-					For each_income = 0 To UBound(INCOME_ARRAY, 2)
-    						If INCOME_ARRAY(inc_ref_numb, each_income) = MEMBER_INFO_ARRAY(memb_ref_numb_const, memb) Then
-    							Call write_bullet_and_variable_in_CASE_NOTE("Income Information: ", INCOME_ARRAY(inc_panel_name, each_income) & " Income - Gross Amount $ " & INCOME_ARRAY(inc_prosp_amt, each_income) & " - Verif: " &	INCOME_ARRAY(inc_verif, each_income) & INCOME_ARRAY(inc_type_info, each_income))
-							Else If INCOME_ARRAY(inc_ref_numb, each_income) = "" then
-								Call write_and_variable_in_CASE_NOTE("No income exists on this case")
-							End If
-					Next
+        			For each_income = 0 To UBound(INCOME_ARRAY, 2)
+            			If INCOME_ARRAY(inc_ref_numb, each_income) = MEMBER_INFO_ARRAY(memb_ref_numb_const, memb) Then
+							member_income_found = True
+                			Call write_bullet_and_variable_in_CASE_NOTE("Income Information: ", INCOME_ARRAY(inc_panel_name, each_income) & " Income - Gross Amount $ " & INCOME_ARRAY(inc_prosp_amt, each_income) & " - Verif: " & INCOME_ARRAY(inc_verif, each_income) & " Income Type: " & INCOME_ARRAY(inc_type_info, each_income))
+            			End If
+        			Next
+        				If member_income_found = False Then
+            				Call write_variable_in_CASE_NOTE("No income exists on this case for " & MEMBER_INFO_ARRAY(memb_name_const, memb))
+        				End If
 					Call write_bullet_and_variable_in_CASE_NOTE("Waiver Information: ", MEMBER_INFO_ARRAY(DISA_waiver_info, memb))
 					Call write_variable_in_CASE_NOTE("======")
 				End If
@@ -6098,9 +6102,16 @@ If HC_form_name = "No Form - Ex Parte Determination" Then
 
 		'For ex parte denial, write information to case note
 		If ex_parte_determination = "Cannot be Processed as Ex Parte" Then
-			CALL write_variable_in_CASE_NOTE("*** MA EX PARTE RENEWAL TEST FAILED FOR " & elig_renewal_date & " RENEWAL FOR " & MEMBER_INFO_ARRAY(memb_name_const, memb) & " ***")
-			CALL write_variable_in_case_note(MEMBER_INFO_ARRAY(memb_name_const, memb) & " failed MA ex parte renewal test and will be sent " & elig_renewal_date & " paper renewal form.")
-			CALL write_bullet_and_variable_in_case_note("Does not qualify for ex parte renewal due to: ", ex_parte_denial_explanation)
+			Dim denied_member_found
+			denied_member_found = False
+				For denied_member_index = 0 To UBound(MEMBER_INFO_ARRAY, 2)
+    				If MEMBER_INFO_ARRAY(memb_active_hc_const, denied_member_index) = True And MEMBER_INFO_ARRAY(HCMI_ex_parte_status, denied_member_index) = "N" Then
+        			denied_member_found = True
+						CALL write_variable_in_CASE_NOTE("*** MA EX PARTE RENEWAL TEST FAILED FOR " & elig_renewal_date & " RENEWAL FOR " & MEMBER_INFO_ARRAY(memb_name_const, denied_member_index) & " ***")
+						CALL write_variable_in_case_note(MEMBER_INFO_ARRAY(memb_name_const, denied_member_index) & " failed MA ex parte renewal test and will be sent " & elig_renewal_date & " paper renewal form.")
+						CALL write_bullet_and_variable_in_case_note("Does not qualify for ex parte renewal due to: ", ex_parte_denial_explanation)
+    				End If
+				Next
 		End If
 
 		If ex_parte_determination = "Health Care has been Closed" Then
@@ -6111,8 +6122,8 @@ If HC_form_name = "No Form - Ex Parte Determination" Then
 		'Noting individual HH member statuses
 		call write_variable_in_case_note("HH Members active on HC and member ex parte status:")
 		For this_memb = 0 to ubound(MEMBER_INFO_ARRAY, 2)
-			If MEMBER_INFO_ARRAY(memb_active_hc_const, memb) = True Then
-			Call write_variable_in_CASE_NOTE("MEMB" & MEMBER_INFO_ARRAY(memb_ref_numb_const, this_memb) & " " & MEMBER_INFO_ARRAY(memb_name_const, memb) & ": " & MEMBER_INFO_ARRAY(memb_ex_parte_status, memb))
+			If MEMBER_INFO_ARRAY(memb_active_hc_const, this_memb) = True Then
+			Call write_variable_in_CASE_NOTE("MEMB" & MEMBER_INFO_ARRAY(memb_ref_numb_const, this_memb) & " " & MEMBER_INFO_ARRAY(memb_name_const, this_memb) & ": " & MEMBER_INFO_ARRAY(memb_ex_parte_status, this_memb))
 			End If
 		Next
 		CALL write_bullet_and_variable_in_case_note("Details about Mixed Household Ex parte", mixed_household_notes)
@@ -6127,6 +6138,7 @@ If HC_form_name = "No Form - Ex Parte Determination" Then
 		Else
 			script_end_procedure("Success! The ex parte review information has been added to the CASE NOTE")
 		End If
+
 	End If
 
 
