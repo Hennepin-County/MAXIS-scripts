@@ -44,7 +44,7 @@ changelog = array()
 
 'INSERT ACTUAL CHANGES HERE, WITH PARAMETERS DATE, DESCRIPTION, AND SCRIPTWRITER. **ENSURE THE MOST RECENT CHANGE GOES ON TOP!!**
 'Example: call changelog_update("01/01/2000", "The script has been updated to fix a typo on the initial dialog.", "Jane Public, Oak County")
-call changelog_update("12/30/2026", "The script has been updated to reflect current ONESource policy for deeming sponsor income, issued on 3/2026", "Sam Begley-May, Hennepin County")
+call changelog_update("12/20/2026", "The script has been updated to reflect current income deeming policy. Now checks if an MSA client is on SSI and notes accordingly.", "Sam Begley-May, Hennepin County")
 call changelog_update("10/09/2022", "The script has been updated to calculate income standards for 130% FPG based on the footer month selected in the dialog. The amount updates yearly with the October footer month, be sure you are using the correct footer for your calculations.", "Dave Courtright, Hennepin County")
 call changelog_update("11/14/2022", "Added checkbox option for multiple sponsors.", "Ilse Ferris, Hennepin County")
 call changelog_update("10/03/2022", "Updated income standards for 130% FPG effective 10/22.", "Ilse Ferris, Hennepin County")
@@ -64,6 +64,7 @@ changelog_display
 EMConnect ""
 Call MAXIS_case_number_finder(MAXIS_case_number)
 Call MAXIS_footer_finder(MAXIS_footer_month, MAXIS_footer_year)
+Call determine_program_and_case_status_from_CASE_CURR(case_active, case_pending, case_rein, family_cash_case, mfip_case, dwp_case, adult_cash_case, ga_case, msa_case, grh_case, snap_case, ma_case, msp_case, emer_case, unknown_cash_pending, unknown_hc_pending, ga_status, msa_status, mfip_status, dwp_status, grh_status, snap_status, ma_status, msp_status, msp_type, emer_status, emer_type, case_status, list_active_programs, list_pending_programs)
 
 Do
     multiple_spon_checkbox = 0  'Defaults to unchecked
@@ -86,17 +87,16 @@ Do
       EditBox 40, 100, 55, 15, primary_sponsor_unearned_income
       Text 120, 105, 30, 10, "Spousal:"
       EditBox 150, 100, 55, 15, spousal_sponsor_unearned_income
-      Text 20, 125, 60, 10, "Sponsor HH size:"
-      EditBox 80, 130, 15, 15, sponsor_HH_size
-      Text 105, 135, 90, 10, "# of sponsored immigrants:"
-      EditBox 190, 130, 15, 15, number_of_sponsored_immigrants
+        Text 5, 135, 60, 10, "Sponsor HH size:"
+        EditBox 65, 130, 20, 15, sponsor_HH_size
+        Text 90, 135, 90, 10, "# of sponsored immigrants:"
+        EditBox 185, 130, 20, 15, number_of_sponsored_immigrants
       Text 5, 155, 60, 10, "Worker signature:"
       EditBox 65, 150, 140, 15, worker_signature
       ButtonGroup ButtonPressed
         OkButton 120, 170, 40, 15
         CancelButton 165, 170, 40, 15
     EndDialog
-
 
     'Dialog is presented. Requires all sections other than spousal sponsor income to be filled out.
     Do
@@ -116,23 +116,30 @@ Do
     LOOP UNTIL are_we_passworded_out = false
 
     'Determines the income limits
-    ' >> Income limits from CM 19.06 - MAXIS Gross Income 130% FPG at: https://www.dhs.state.mn.us/main/idcplg?IdcService=GET_DYNAMIC_CONVERSION&RevisionSelectionMethod=LatestReleased&dDocName=CM_001906
+     ' >> Income limits from CM 19.06 - MAXIS Gross Income 130% FPG at: https://www.dhs.state.mn.us/main/idcplg?IdcService=GET_DYNAMIC_CONVERSION&RevisionSelectionMethod=LatestReleased&dDocName=CM_001906
     ' 130% FPG no longer matters but income limit does, so we still call the function, but only use income_limit
     ' Sam - check for deeming on MSA - is it 300% of FBR when deemed, or is other limit reqd?
 
     Call determine_130_percent_of_FPG(MAXIS_footer_month, MAXIS_footer_year, sponsor_HH_size, income_limit)
 
     'Determine case status - will be important for not deeming income on MSA cases
-    Call determine_program_and_case_status_from_CASE_CURR(case_active, case_pending, case_rein, family_cash_case, mfip_case, dwp_case, adult_cash_case, ga_case, msa_case, grh_case, snap_case, ma_case, msp_case, emer_case, unknown_cash_pending, unknown_hc_pending, ga_status, msa_status, mfip_status, dwp_status, grh_status, snap_status, ma_status, msp_status, msp_type, emer_status, emer_type, case_status, list_active_programs, list_pending_programs)
-        If msa_case = true then
-            CALL navigate_to_MAXIS_screen("STAT", "UNEA")
+    
+    If msa_case = true then
+        Dim i
+        CALL navigate_to_MAXIS_screen("STAT", "UNEA")
+        For i = 1 to 5
+            i = Right("0" & i, 2)
+            EMWriteScreen i, 20, 79
+            Transmit
             EMReadScreen SSI_income, 2, 5, 37
-                If SSI_income = "03" then
-                    SSI_income_exists = true
-                Else
-                    SSI_income_exists = false
-                End If
+            If SSI_income = "03" then
+                SSI_income_exists = true
+            End If
+        Next
+        If SSI_income_exists = true then 
+            MsgBox "This case is active or pending on MSA and the client is on SSI. Per CM 0031.33, MSA only deems sponsor income when the person is not receiving SSI. This will be noted in the CASE/NOTE."
         End If
+    End If
 
     'If any income variables are not numeric, the script will convert them to a "0" for calculating
     If IsNumeric(primary_sponsor_earned_income) = False then primary_sponsor_earned_income = 0
@@ -149,33 +156,33 @@ Do
     deemed_income = subtracted_income_limit/abs(number_of_sponsored_immigrants)
 
 
-
-
-
-
-    'Determines the sponsor deeming amount for SNAP
-    SNAP_EI_disregard = (abs(primary_sponsor_earned_income) + abs(spousal_sponsor_earned_income)) * 0.2
-    sponsor_deeming_amount_SNAP = ((((abs(primary_sponsor_earned_income) + abs(spousal_sponsor_earned_income)) - SNAP_EI_disregard) + (abs(primary_sponsor_unearned_income) + abs(spousal_sponsor_unearned_income)) - income_limit)/abs(number_of_sponsored_immigrants))
-
-    'Determines the sponsor deeming amount for other programs
-    sponsor_deeming_amount_other_programs = abs(primary_sponsor_earned_income) + abs(spousal_sponsor_earned_income) + abs(primary_sponsor_unearned_income) + abs(spousal_sponsor_unearned_income)
+    sponsor_deeming_amount_all_progs_no_SSI = deemed_income
 
     'If the deeming amounts are less than 0 they need to show a 0
-    If sponsor_deeming_amount_SNAP < 0 then sponsor_deeming_amount_SNAP = 0
-    If sponsor_deeming_amount_other_programs < 0 then sponsor_deeming_amount_other_programs = 0
+    If sponsor_deeming_amount_all_progs_no_SSI < 0 then sponsor_deeming_amount_all_progs_no_SSI = 0
+
 
     'Case note the findings
     start_a_blank_CASE_NOTE
     Call write_variable_in_CASE_NOTE("~~~Sponsor Deeming Income Calculation~~~")
-    If primary_sponsor_earned_income <> 0 then call write_bullet_and_variable_in_case_note("Primary sponsor earned income", "$" & primary_sponsor_earned_income)
-    If spousal_sponsor_earned_income <> 0 then call write_bullet_and_variable_in_case_note("Spousal sponsor earned income", "$" & spousal_sponsor_earned_income)
-    If primary_sponsor_unearned_income <> 0 then call write_bullet_and_variable_in_case_note("Primary sponsor unearned income", "$" & primary_sponsor_unearned_income)
-    If spousal_sponsor_unearned_income <> 0 then call write_bullet_and_variable_in_case_note("Spousal sponsor unearned income", "$" & spousal_sponsor_unearned_income)
-    If SNAP_EI_disregard <> 0 then call write_bullet_and_variable_in_case_note("20% diregard of EI for SNAP", "$" & SNAP_EI_disregard)
-    call write_bullet_and_variable_in_case_note("Sponsor HH size and income limit", sponsor_HH_size & ", $" & income_limit)
-    call write_bullet_and_variable_in_case_note("Number of sponsored immigrants", number_of_sponsored_immigrants)
-    call write_bullet_and_variable_in_case_note("Sponsor deeming amount for SNAP", "$" & sponsor_deeming_amount_SNAP)
-    call write_bullet_and_variable_in_case_note("Sponsor deeming amount for other programs", "$" & sponsor_deeming_amount_other_programs)
+    If SSI_income_exists = true then
+        call write_variable_in_CASE_NOTE("======")
+        call write_variable_in_CASE_NOTE("This case has MSA active and the client is on SSI. Income is not deemed for MSA on this case.")
+        call write_variable_in_CASE_NOTE("======")
+        If (Instr(list_active_programs, "MSA") and trim(list_active_programs) <> "MSA") or (Instr(list_pending_programs, "MSA") and trim(list_pending_programs) <> "MSA") then
+            call write_bullet_and_variable_in_CASE_NOTE("Other active programs for deeming ", Replace(list_active_programs, "MSA,", ""))
+            call write_bullet_and_variable_in_CASE_NOTE("Other pending programs for deeming ", Replace(list_pending_programs, "MSA,", "")) 
+        End If
+    End If
+    If (Instr(list_active_programs, "MSA") and trim(list_active_programs) <> "MSA") or (Instr(list_pending_programs, "MSA") and trim(list_pending_programs) <> "MSA") or (Instr(list_active_programs, "MSA") = 0) or (Instr(list_pending_programs, "MSA") = 0) then
+        If primary_sponsor_earned_income <> 0 then call write_bullet_and_variable_in_case_note("Primary sponsor earned income", "$" & primary_sponsor_earned_income)
+        If spousal_sponsor_earned_income <> 0 then call write_bullet_and_variable_in_case_note("Spousal sponsor earned income", "$" & spousal_sponsor_earned_income)
+        If primary_sponsor_unearned_income <> 0 then call write_bullet_and_variable_in_case_note("Primary sponsor unearned income", "$" & primary_sponsor_unearned_income)
+        If spousal_sponsor_unearned_income <> 0 then call write_bullet_and_variable_in_case_note("Spousal sponsor unearned income", "$" & spousal_sponsor_unearned_income)
+        call write_bullet_and_variable_in_case_note("Sponsor HH size and income limit", sponsor_HH_size & ", $" & income_limit)
+        call write_bullet_and_variable_in_case_note("Number of sponsored immigrants", number_of_sponsored_immigrants)
+        call write_bullet_and_variable_in_case_note("Sponsor deeming amount for all programs", "$" & sponsor_deeming_amount_all_progs_no_SSI)
+    End If
     call write_variable_in_CASE_NOTE("---")
     call write_variable_in_CASE_NOTE(worker_signature)
 
