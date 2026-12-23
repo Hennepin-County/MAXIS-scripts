@@ -59,6 +59,7 @@ changelog = array()
 
 'INSERT ACTUAL CHANGES HERE, WITH PARAMETERS DATE, DESCRIPTION, AND SCRIPTWRITER. **ENSURE THE MOST RECENT CHANGE GOES ON TOP!!**
 'Example: call changelog_update("01/01/2000", "The script has been updated to fix a typo on the initial dialog.", "Jane Public, Oak County")
+call changelog_update("12/23/2026", "Updated CASE/NOTEs for Ex Parte Phase 1 review process to reflect ONESource templates.", "Sam Begley-May, Hennepin County")
 call changelog_update("08/08/2025", "Updated REVW guidance for ex parte cases to reflect ONESource instructions to use IR date instead of I/A R date.", "David Courtright, Hennepin County")
 call changelog_update("06/27/2025", "Updated case note header to identify ex parte mixed households. Fixed a bug with SECU panel blank values.", "David Courtright, Hennepin County")
 call changelog_update("05/29/2025", "Added handling to pull details from the OTHR panel, added dialog field to CASE/NOTE burial assets noted on OTHR panels.", "Mark Riegel, Hennepin County")
