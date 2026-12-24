@@ -51,6 +51,7 @@ changelog = array()
 
 'INSERT ACTUAL CHANGES HERE, WITH PARAMETERS DATE, DESCRIPTION, AND SCRIPTWRITER. **ENSURE THE MOST RECENT CHANGE GOES ON TOP!!**
 'Example: call changelog_update("01/01/2000", "The script has been updated to fix a typo on the initial dialog.", "Jane Public, Oak County")
+Call changelog_update("12/24/2026", "Added SMRT to HC dropdown; use for cases with SMRT pending. Added Forensic to Facility Type: dropdown; use for St Peter, MSOP or related IMD facilities.", "Dave Courtright, Hennepin County.")
 Call changelog_update("07/05/2026", "Updated logic for YET active and MA-EPD caseloads.", "Dave Courtright, Hennepin County.")
 Call changelog_update("06/05/2026", "Major change: New internal transfer process will select correct transfer caseload based on information entered in dialog. See script instructions for full details.", "Dave Courtright, Hennepin County.")
 Call changelog_update("03/12/2024", "Updated resource links.", "Megan Geissler, Hennepin County.")
@@ -346,13 +347,13 @@ Else
       Text 170, 135, 140, 10, "Resident Working with Contracted Facility:"
       DropListBox 170, 150, 140, 15, ""+chr(9)+app_facilities, contracted_facility
       CheckBox 170, 90, 150, 15, "Resides in / entering a HS facility.", hs_check
-      DropListBox 215, 115, 95, 20, ""+chr(9)+"General"+chr(9)+"Long Term Homeless"+chr(9)+"HWS Facility"+chr(9)+"Demo Facility"+chr(9)+"1800 Facility", faci_caseload_list
+    DropListBox 215, 115, 95, 20, ""+chr(9)+"General"+chr(9)+"Long Term Homeless"+chr(9)+"HWS Facility"+chr(9)+"Demo Facility"+chr(9)+"1800 Facility"+chr(9)+"Forensic", faci_caseload_list
       Text 175, 120, 40, 10, "Faci Type:"
       GroupBox 5, 105, 145, 80, ""
       Text 10, 110, 55, 10, "Program Status:"
       Text 10, 125, 135, 10, "Active: " & active_programs
       Text 10, 140, 135, 10, "Pending: " & programs_applied_for
-      DropListBox 170, 45, 145, 15, ""+chr(9)+"General Healthcare Pending"+chr(9)+"General Healthcare Active"+chr(9)+"MA - EPD General"+chr(9)+"LTC pending or requested"+chr(9)+"LTC Active"+chr(9)+"Waiver pending or requested"+chr(9)+"Waiver Active"+chr(9)+"ADS - MA-EPD"+chr(9)+"TEFRA"+chr(9)+"MABC/SAGE"+chr(9)+"IV-E/Foster Care", HC_droplist
+      DropListBox 170, 45, 145, 15, ""+chr(9)+"General Healthcare Pending"+chr(9)+"General Healthcare Active"+chr(9)+"MA - EPD General"+chr(9)+"LTC pending or requested"+chr(9)+"LTC Active"+chr(9)+"Waiver pending or requested"+chr(9)+"Waiver Active"+chr(9)+"ADS - MA-EPD"+chr(9)+"TEFRA"+chr(9)+"MABC/SAGE"+chr(9)+"IV-E/Foster Care"+chr(9)+"SMRT", HC_droplist
       Text 170, 20, 145, 20, "For cases with MAXIS healthcare, select general or specialty caseload types below:"
       Text 10, 90, 100, 10, "Case has parent(s) under 19:"
 
@@ -389,9 +390,12 @@ Else
     If hc_droplist = "TEFRA" Then correct_caseload_type = "TEFRA"
     If hc_droplist = "MABC/SAGE" Then correct_caseload_type = "MA - BC"
     If hc_droplist = "IV-E/Foster Care" Then correct_caseload_type = "Foster Care / IV-E"
+    If hc_droplist = "SMRT" Then correct_caseload_type = "SMRT"
     If hc_droplist = "MIPPA" Then correct_caseload_type = "MIPPA"
     If hc_droplist = "MA - EPD General" Then correct_caseload_type = "MA - EPD General"
     If hc_droplist = "ADS - MA-EPD" Then correct_caseload_type = "ADS - MA-EPD"
+
+    If faci_caseload_list = "Forensic" Then correct_caseload_type = "Forensic"
 
     'GRH/HS and 1800
     If correct_caseload_type = "" Then

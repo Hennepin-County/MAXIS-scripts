@@ -53,6 +53,7 @@ changelog = array()
 
 'INSERT ACTUAL CHANGES HERE, WITH PARAMETERS DATE, DESCRIPTION, AND SCRIPTWRITER. **ENSURE THE MOST RECENT CHANGE GOES ON TOP!!**
 'Example: call changelog_update("01/01/2000", "The script has been updated to fix a typo on the initial dialog.", "Jane Public, Oak County
+Call changelog_update("12/24/2026", "Checkbox added for SMRT cases. Use this checkbox only when the HC Application indicates a SMRT request.", "David Courtright, Hennepin County")
 Call changelog_update("03/31/2026", "TEFRA cases will now transfer only if the TEFRA checkbox is selected. Updated contract facility names for Villas to reflect accurate locations and case routing.", "David Courtright, Hennepin County")
 Call changelog_update("12/03/2025", "Updated transfer logic for the following: LTC alpha split, family cash cases 12/1/25 or later, certain specialty caseloads do not transfer for added program.", "Dave Courtright, Hennepin County.")
 Call changelog_update("08/08/2025", "Updated logic for selecting application date to ignore CCAP only app dates prior to other program applications.", "Dave Courtright, Hennepin County.")
@@ -215,7 +216,7 @@ function gather_current_caseload(current_caseload, secondary_caseload, find_prev
 	End If
 end function
 
-function find_correct_caseload(current_caseload, secondary_caseload, user_x_number, previous_pw, transfer_needed, correct_caseload_type, new_caseload, application_form, appears_ltc_checkbox, METS_retro_checkbox, TEFRA_check, caseload_contract_facility, case_has_child_under_19, case_has_guardian, age_of_memb_01, case_has_child_under_22, preg_person_on_case, addr_on_1800_faci_list, case_name, unknown_cash_pending, unknown_hc_pending, ga_status, msa_status, mfip_status, dwp_status, grh_status, snap_status, ma_status, msp_status, msp_type, emer_status, emer_type)
+function find_correct_caseload(current_caseload, secondary_caseload, user_x_number, previous_pw, transfer_needed, correct_caseload_type, new_caseload, application_form, appears_ltc_checkbox, METS_retro_checkbox, TEFRA_check, SMRT_check, caseload_contract_facility, case_has_child_under_19, case_has_guardian, age_of_memb_01, case_has_child_under_22, preg_person_on_case, addr_on_1800_faci_list, case_name, unknown_cash_pending, unknown_hc_pending, ga_status, msa_status, mfip_status, dwp_status, grh_status, snap_status, ma_status, msp_status, msp_type, emer_status, emer_type)
 	transfer_needed = True
 
 	current_caseload_type = caseload_info.item(current_caseload)		'this could be blank if the basket is not identified in the dictionary
@@ -301,6 +302,13 @@ function find_correct_caseload(current_caseload, secondary_caseload, user_x_numb
 			If correct_caseload_type = current_caseload_type Then transfer_needed = False
 		End If
 	End If
+
+    If correct_caseload_type = "" Then
+        If SMRT_check = checked Then
+            correct_caseload_type = "SMRT"
+            If correct_caseload_type = current_caseload_type Then transfer_needed = False
+        End If
+    End If
 
 	If correct_caseload_type = "" Then
 		If dwp_status = "PENDING" or mfip_status = "PENDING" Then
@@ -955,6 +963,7 @@ BeginDialog Dialog1, 0, 0, 515, dlg_len, "Application Received for: " & programs
   CheckBox 15, 95, 160, 10, "Check here if LTC or a Waiver is indicated.", appears_ltc_checkbox
   CheckBox 15, 110, 85, 10, "METS Retro Coverage", METS_retro_checkbox
   Checkbox 110, 110, 85, 10, "TEFRA Application", TEFRA_check
+    CheckBox 200, 110, 50, 10, "SMRT", SMRT_check
 
 
   '   DropListBox 85, 60, 95, 45, "Select One:"+chr(9)+"Adults"+chr(9)+"Families"+chr(9)+"Specialty", population_of_case
@@ -1193,7 +1202,7 @@ If caseload_contract_facility = "Martin Luther Care Center" Then caseload_contra
 If caseload_contract_facility = "Meadow Woods" Then caseload_contract_facility = "Ebenezer Care Center/ Martin Luther Care Center"
 If caseload_contract_facility = "Andrew Residence" Then caseload_contract_facility = "Andrew Residence"
 If application_type = "App for MA for LTC - 3531" Then appears_ltc_checkbox = checked
-call find_correct_caseload(current_caseload, secondary_caseload, user_x_number, previous_pw, transfer_needed, correct_caseload_type, new_caseload, application_type, appears_ltc_checkbox, METS_retro_checkbox, TEFRA_check, caseload_contract_facility, case_has_child_under_19, case_has_guardian, age_of_memb_01, case_has_child_under_22, preg_person_on_case, addr_on_1800_faci_list, case_name, unknown_cash_pending, unknown_hc_pending, ga_status, msa_status, mfip_status, dwp_status, grh_status, snap_status, ma_status, msp_status, msp_type, emer_status, emer_type)
+call find_correct_caseload(current_caseload, secondary_caseload, user_x_number, previous_pw, transfer_needed, correct_caseload_type, new_caseload, application_type, appears_ltc_checkbox, METS_retro_checkbox, TEFRA_check, SMRT_check, caseload_contract_facility, case_has_child_under_19, case_has_guardian, age_of_memb_01, case_has_child_under_22, preg_person_on_case, addr_on_1800_faci_list, case_name, unknown_cash_pending, unknown_hc_pending, ga_status, msa_status, mfip_status, dwp_status, grh_status, snap_status, ma_status, msp_status, msp_type, emer_status, emer_type)
 
 'Calculates expedited status based on above numbers - only for snap pending cases
 If snap_status = "PENDING" Then
