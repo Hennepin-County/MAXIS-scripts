@@ -51,7 +51,7 @@ changelog = array()
 
 'INSERT ACTUAL CHANGES HERE, WITH PARAMETERS DATE, DESCRIPTION, AND SCRIPTWRITER. **ENSURE THE MOST RECENT CHANGE GOES ON TOP!!**
 'Example: call changelog_update("01/01/2000", "The script has been updated to fix a typo on the initial dialog.", "Jane Public, Oak County")
-Call changelog_update("12/24/2026", "Added SMRT to HC dropwdown; use for cases with SMRT pending. Added Forensic to Facility Type: dropdown; use for St Peter, MSOP or related IMD facilities.", "Dave Courtright, Hennepin County.")
+Call changelog_update("12/24/2026", "Added SMRT to HC dropdown; use for cases with SMRT pending. Added Forensic to Facility Type: dropdown; use for St Peter, MSOP or related IMD facilities.", "Dave Courtright, Hennepin County.")
 Call changelog_update("07/05/2026", "Updated logic for YET active and MA-EPD caseloads.", "Dave Courtright, Hennepin County.")
 Call changelog_update("06/05/2026", "Major change: New internal transfer process will select correct transfer caseload based on information entered in dialog. See script instructions for full details.", "Dave Courtright, Hennepin County.")
 Call changelog_update("03/12/2024", "Updated resource links.", "Megan Geissler, Hennepin County.")
