@@ -111,6 +111,7 @@ wreg_row = 675
 
 'custom function for determining data validation values in the given cell and matching with what is needed...
 FUNCTION check_for_data_validation(cell_row, cell_column, maxis_value, objExcel, objWorkbook, objTemplate, objNewSheet)
+Dim i
 	'backing out of the function and skipping that cell if the script finds a "?" and notifying the user of the problem...
 	IF InStr(maxis_value, "?") <> 0 THEN
 		MsgBox "*** NOTICE!!! ***" & vbCr & vbCr & "The script is attempting to write a ''?'' to the template. This value is not supported. The script will skip this value for the cell at row " & cell_row & " and column " & cell_column & ".", vbInformation + vbSystemModal, "Invalid Character Found"
@@ -125,7 +126,18 @@ FUNCTION check_for_data_validation(cell_row, cell_column, maxis_value, objExcel,
 	'creating new object for that specific cell
 	SET objTempRange = objNewSheet.Range(specific_cell)
 	'grabbing the controls range for the data validation on that cell
+	source_range = ""
+	Err.Clear
+	On Error Resume Next
 	source_range = objTempRange.Validation.Formula1
+	validation_error = Err.Number
+	On Error GoTo 0
+
+	IF validation_error <> 0 THEN
+    objNewSheet.Cells(cell_row, cell_column).Value = maxis_value
+    Err.Clear
+    EXIT FUNCTION
+END IF
 
 	'Checking to see that the data validation is from a reference to the controls sheet or if it has been hard-coded to the field
 	IF InStr(source_range, "controls") = 0 THEN 					'<<< if the values are hard coded
@@ -1023,7 +1035,7 @@ FOR EACH client IN client_array
 			EMReadScreen dcex_array(i, 3), 1, i + 11, 41
 		NEXT
 
-		'writing
+		''writing
 		objExcel.Cells(dcex_row, excel_col).Value = dcex_provider
 		IF dcex_reason <> "_" THEN CALL check_for_data_validation(dcex_row + 1, excel_col, dcex_reason, objExcel, objWorkbook, objTemplate, objNewSheet)
 		IF dcex_subsidy <> "_" THEN CALL check_for_data_validation(dcex_row + 2, excel_col, dcex_subsidy, objExcel, objWorkbook, objTemplate, objNewSheet)
@@ -1264,7 +1276,7 @@ FOR EACH client IN client_array
 		'writing
 		CALL check_for_data_validation(emma_row, excel_col, emma_med_emer, objExcel, objWorkbook, objTemplate, objNewSheet)
 		CALL check_for_data_validation(emma_row + 1, excel_col, emma_health_conseq, objExcel, objWorkbook, objTemplate, objNewSheet)
-		CALL check_for_data_validation(emma_row + 2, excel_col, emma_verif)
+		CALL check_for_data_validation(emma_row + 2, excel_col, emma_verif, objExcel, objWorkbook, objTemplate, objNewSheet)
 		IF emma_begin_dt <> "__ __ __" THEN objExcel.Cells(emma_row + 4, excel_col).Value = emma_begin_dt
 		IF emma_end_dt <> "__ __ __" THEN objExcel.Cells(emma_row + 5, excel_col).Value = emma_end_dt
 	END IF
@@ -1383,7 +1395,7 @@ FOR EACH client IN client_array
 				'adding STATS_manualtime only for those FMED rows that are written --------------------------
 				STATS_manualtime = STATS_manualtime + 20
 
-				CALL check_for_data_validation(fmed_write_row, excel_col, fmed_array(a, 0))
+				CALL check_for_data_validation(fmed_write_row, excel_col, fmed_array(a, 0), objExcel, objWorkbook, objTemplate, objNewSheet)
 				fmed_write_row = fmed_write_row + 1
 				IF fmed_array(a, 1) <> "__" 		THEN CALL check_for_data_validation(fmed_write_row, excel_col, fmed_array(a, 1), objExcel, objWorkbook, objTemplate, objNewSheet)
 				fmed_write_row = fmed_write_row + 1
@@ -1565,10 +1577,16 @@ FOR EACH client IN client_array
 				CALL write_value_and_transmit("X", 19, 38)
 				EMReadScreen jobs1_pay_freq, 1, 5, 64
 				EMReadScreen jobs1_per_pay_period_hrs, 6, 16, 51
-					jobs1_per_pay_period_hrs = (trim(jobs1_per_pay_period_hrs) * 1)
+					jobs1_per_pay_period_hrs = trim(replace(jobs1_per_pay_period_hrs, "_", ""))
 				EMReadScreen jobs1_per_pay_period_earn, 8, 17, 56
-					jobs1_per_pay_period_earn = (trim(jobs1_per_pay_period_earn) * 1)
-				jobs1_income = jobs1_per_pay_period_earn / jobs1_per_pay_period_hrs
+					jobs1_per_pay_period_earn = trim(replace(jobs1_per_pay_period_earn, "_", ""))
+				IF IsNumeric(jobs1_per_pay_period_hrs) = FALSE THEN jobs1_per_pay_period_hrs = 0
+				IF IsNumeric(jobs1_per_pay_period_earn) = FALSE THEN jobs1_per_pay_period_earn = 0
+				IF jobs1_per_pay_period_hrs > 0 THEN
+					jobs1_income = jobs1_per_pay_period_earn / jobs1_per_pay_period_hrs
+				ELSE
+					jobs1_income = 0
+				END IF
 
 				IF jobs1_pay_freq = "1" THEN
 					jobs1_weekly_hrs = jobs1_per_pay_period_hrs / 4.3
@@ -2190,8 +2208,7 @@ FOR EACH client IN client_array
 	IF num_of_SECU <> "0" THEN
 		EMReadScreen secu_type, 2, 6, 50
 		EMReadScreen secu_policy, 12, 7, 50
-			secu_policy = trim(secu_policy)
-			secu_policy = replace(secu_policy, "_", "")
+			secu_policy = trim(replace(secu_policy, "_", ""))
 		EMReadScreen secu_name, 20, 8, 50
 			secu_name = trim(replace(secu_name, "_", ""))
 		EMReadScreen secu_csv, 8, 10, 52
