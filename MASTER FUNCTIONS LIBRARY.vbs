@@ -444,7 +444,7 @@ function remove_dash_from_droplist(list_to_alter)
 	list_to_alter = replace(list_to_alter, " - ", " ")
 end function
 
-If windows_user_ID = "GSQ390" Then msgbox "User GSQ390 detected. Preloading worker signature. Press OK to continue."
+
 'Preloading worker_signature, as a constant to be used in scripts---------------------------------------------------------------------------------------------------------
 
 Const ForReading = 1			'These Constants are used for enumeration in file manipulation functions.
@@ -489,10 +489,8 @@ For Each objFile in colFiles																'looping through each file
 	If correct_file_type = False 								Then delete_this_file = False		'We do NOT want to delete files that are NOT TXT file types
 	If DateDiff("d", this_file_created_date, date) < 8 			Then delete_this_file = False		'We do NOT want to delete files that are 7 days old or less - we may need to reference the saved work in these files.
 
-	If windows_user_ID = "GSQ390" Then
-		If delete_this_file = True then msgbox "Deleting file: " & this_file_name & " for user: " & windows_user_ID
-		delete_this_file = False		'We do NOT want to delete files for a specific user if needed.
-	End If
+
+	If windows_user_ID = "GSQ390" and InStr(this_file_name, "2380663") <> 0 Then delete_this_file = False		'There is a file error for this user on this case so this is a WORKAROUND.
     If windows_user_ID = "WFA471" and InStr(this_file_name, "2651130") <> 0 Then delete_this_file = False       'There is a file error for this user on this case so this is a WORKAROUND.
     If windows_user_ID = "SEIO001" and InStr(this_file_name, "103875") <> 0 Then delete_this_file = False       'There is a file error for this user on this case so this is a WORKAROUND.
 	If delete_this_file = True Then objFSO.DeleteFile(this_file_path)						'If we have determined that we need to delete the file - here we delete it
