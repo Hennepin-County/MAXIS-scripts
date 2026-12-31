@@ -117,6 +117,33 @@ QCR_MSA_Shelter_Needy = True
 QCR_MSA_SSI_Ended = True
 	QCR_MSA_SSI_Ended_String = ""
 ' ------------------------------------------------------------------------------
+
+function five_month_warning_check(first_footer_month, first_footer_year)
+
+	create_date_check = first_footer_month + "/1/" + first_footer_year
+	DateValue(create_date_check)
+	
+	five_month_warning_check = true
+
+	If abs(DateDiff("m", date, create_date_check)) > 4 then
+		dialog1 = ""
+		BeginDialog Dialog1, 0, 0, 231, 85, "Date Warning"
+  			ButtonGroup ButtonPressed
+    			PushButton 10, 55, 100, 15, "Yes - Continue", EligButton
+   				PushButton 120, 55, 90, 15, "No - Return to Start", BeginMenuButton
+  			Text 10, 5, 210, 35, "You are about to run an eligibility package that is the size of *** " & abs(DateDiff("m", date, create_date_check)) &" months *** due to selecting the date of " & first_footer_month & "/" & first_footer_year & " when beginning this script. Is this correct?"
+		EndDialog
+
+	Do 
+		dialog dialog1
+	Loop until ButtonPressed = EligButton or ButtonPressed = BeginMenuButton
+
+		If ButtonPressed = BeginMenuButton Then
+			five_month_warning_check = False
+		End If
+	End If
+End Function
+
 function end_script_run_due_to_error(reason)
 	Dialog1 = ""
 	dlg_len = 160
@@ -17771,6 +17798,7 @@ last_option_day = CM_plus_1_mo & "/1/" & CM_plus_1_yr				'setting cm+1 as the la
 last_option_day = DateAdd("d", 0, last_option_day)
 
 Do
+	return_to_start = False
 	Do
 		err_msg = ""
 
@@ -17811,6 +17839,13 @@ Do
 			If DateDiff("d", start_day, last_option_day) < 0 Then err_msg = err_msg & vbNewLine & "* You cannot start the initial month of approval after current month plus one - " & CM_plus_1_mo & "/" & CM_plus_1_yr & ". Update the Initial Month of Today's Approval."
 		End If
 
+		If err_msg = "" Then
+    		If Not five_month_warning_check(first_footer_month, first_footer_year) Then
+        		return_to_start = True
+        		Exit Do
+    		End If
+		End If
+
 		If trim(worker_signature) = "" Then err_msg = err_msg & vbNewLine & "* Enter your name to sign your case note."
 
 		If ButtonPressed = intructions_btn Then
@@ -17822,7 +17857,7 @@ Do
 
 	Loop until err_msg = ""
 	Call check_for_password(are_we_passworded_out)
-Loop until are_we_passworded_out = False
+Loop until are_we_passworded_out = False and return_to_start = false
 Call check_for_MAXIS(False)
 
 'PRIV Handling
